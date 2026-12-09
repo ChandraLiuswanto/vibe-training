@@ -462,20 +462,19 @@ Open the floor. If no one speaks, start with: which report at your work would yo
 words: 1 · budget: 40 · exception: none
 status: n/a
 
-## 20. Day 4: connect your app to other services and the web
+## 20. Next: connect, review and deploy the Financial App
 type: talk
 block: Close + Q&A · 1
 visible:
-Day 4:
-- Your back end serves other apps
-- News from the web in your database and chatbot
-- Login and roles
+- Start with external data, then add web news
+- Add sign-in, roles and activity history
+- Day 4: review the app, then watch a hosted release
 diagram: none
 build:
   0: all lines together
 notes:
-Preview Day 4 in one minute. Your app so far talks only to itself and to Yahoo for prices. On Day 4 it opens up. First, your FastAPI back end gets endpoints that other apps can use, and we tour its built-in documentation page. Second, the app collects news from the web into the database, so the chatbot can use it. Third, we put a login and user roles in front of the page and the back end. Same method all the way: brainstorm, spec, plan, build, check. Remind everyone to keep their project or use checkpoint s3-pptx. Thank them for a full day and close. Mention the time Day 4 starts.
-words: 20 · budget: 40 · exception: none
+The Financial App continues through three lead-ins: external data, web news, then sign-in, roles and activity history. Keep your project or use the Day 3 checkpoint agreed with the facilitator. After the lead-ins, Day 4 Session 1 reviews an approved practice copy and records what still needs checking. In Session 2 the facilitator shows what it takes to release and verify a hosted copy. Bring the same habit you used to check a report: ask what proves the result.
+words: 25 · budget: 40 · exception: none
 status: n/a
 
 ## Word count check

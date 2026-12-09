@@ -164,4 +164,4 @@ Reusable workflow
 Close
 27. In one day you built, upgraded and automated a business app [recap]
 28. Questions [Q&A]
-29. Day 4: connect your app to other services and the web [talk]
+29. Next: connect, review and deploy the Financial App [talk]

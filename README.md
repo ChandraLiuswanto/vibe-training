@@ -15,10 +15,17 @@ with single-file HTML decks for business users building a Financial App.
 | [decks/day3-s3.html](decks/day3-s3.html) | Session 3 deck, 22 slides |
 | [decks/session-1-external-data-visual.html](decks/session-1-external-data-visual.html) | Visual track, Session 1: Frankfurter FX + Google Drive MCP, 18 slides. Not a replacement for `day3-s*`: the visual track covers different topics |
 | [decks/session-2-web-scraping-visual.html](decks/session-2-web-scraping-visual.html) | Visual track, Session 2: watchlist news, scraping concepts and a feed-first lab, 23 slides. [Participant sheet](handouts/session-2-participant-sheet.html) |
-| [decks/session-3-vps-deployment-visual.html](decks/session-3-vps-deployment-visual.html) | Visual track, Session 3: native VPS deployment, 16 slides. Outlines: `docs/outlines/session-*-visual.md` |
+| [Lead-in 3: Sign-in, roles and activity history](decks/session-3-admin-visual.html) | Use the same Financial App to see who can do what. |
+| [Day 4 S1: App Security](decks/day4-s1.html) | Review a practice copy and record what still needs checking. |
+| [Day 4 S2: VPS Deployment](decks/day4-s2.html) | Watch the facilitator approve, launch, verify and hand off a staged demo. |
+| [Older VPS deck](decks/vps-deployment-visual.html) | Reference only; use Day 4 S2 to present. |
 | [handouts/](handouts/) | Visual track participant sheets, one per session (`session-N-participant-sheet.html`): printable, two A4 pages each. The facilitator hands them out before practice |
 | [demos/git-basics.html](demos/git-basics.html) | Reusable Git demo |
 | [.frontend-slides/slide-previews/](.frontend-slides/slide-previews/) | Three style options used to choose Swiss Modern |
+
+## Course route
+
+Work through Day 3’s Financial App, then the three visual lead-ins in order: external data → web news → sign-in, roles and activity history. Their session numbers are separate from the two Day 4 sessions below. Continue to App Security, then VPS Deployment. The earlier labs introduce the features; the Day 4 decks explain what to do when a feature or the local app isn’t ready.
 
 ## Present a deck
 

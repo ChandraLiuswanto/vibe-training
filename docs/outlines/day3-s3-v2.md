@@ -49,7 +49,7 @@ Demo block:
 ## Close
 18. In one day you built and upgraded a business app, then saw its reporting automated [recap visual: S1 → S2 → S3]
 19. Questions [Q&A, moving shapes]
-20. Day 4: connect your app to other services and the web
+20. Next: connect, review and deploy the Financial App
 
 Total: 20 headlines, 22 slides counting the run parts (7a/7b, 12a/12b).
 
