@@ -10,6 +10,7 @@
 <tr><th scope="row">Demo B · After</th><td>The staged service view and page version both show <strong>Demo B</strong> at <strong>app.example.invalid</strong>. Does the version match what the owner approved? This is the point where deployment is shown, not the point where we declare it passed.</td></tr>
 <tr><th scope="row">Demo B · Verify</th><td>Using the ordinary demo role, sign-in succeeds; saving the synthetic watchlist item <strong>DEMO</strong> succeeds; DEMO is still present after the staged app-service restart and a fresh sign-in. A restricted admin action is refused. Repeat what was checked and what wasn’t.</td></tr>
 <tr><th scope="row">Alternate failure · not the successful run</th><td>Proxy: request f7 reached the app. App: request f7 save failed. This narrows the investigation without identifying a cause. Return to the successful branch before the update scenario.</td></tr>
+<tr><th scope="row">Demo B · Staged update</th><td>The staged restore check finds DEMO in the backup. After the approved maintenance update, the ordinary user signs in and reopens DEMO. If old code cannot read the new records, stop and ask what restoring would overwrite.</td></tr>
 </tbody></table></section>
 <section id="handoff"><h2>Demo B · Filled handoff</h2>
 <p class="label">Illustrative only — no real system was checked.</p>
@@ -17,7 +18,7 @@
 <tr><th scope="row">Owner / operator</th><td>Training app owner approves the release and decides on recovery; authorized facilitator operates the isolated demo.</td></tr>
 <tr><th scope="row">Scope / address</th><td>Financial App’s app-owned folder and service only; neighboring apps and shared settings stay untouched. Browser entry point: <code>app.example.invalid</code>. The owner’s trusted record identifies the assigned server and operator account.</td></tr>
 <tr><th scope="row">Approved version / evidence</th><td>Demo B shown in staged service status and at the hosted address. Demo A stays held; its open item is not silently marked passed.</td></tr>
-<tr><th scope="row">Recorded outcomes</th><td>Staged pass: public price-error message, ordinary sign-in and saving DEMO. Staged pass: reopen DEMO after the app service restarts. Staged pass: restricted admin action refused. Real environment: not tested.</td></tr>
+<tr><th scope="row">Recorded outcomes</th><td>Preflight pass: price-error message. Post-launch price-error check: not run. Staged pass: ordinary sign-in and saving DEMO. Staged pass: reopen DEMO after the app service restarts. Staged pass: restricted admin action refused. Real environment: not tested.</td></tr>
 <tr><th scope="row">Recovery decision</th><td>Keep the previously approved code. Use the owner-approved restore instructions and rehearsed backup for the staged update; stop if old code cannot read the current records. The owner must assess records saved since backup before authorizing a restore. Reopen DEMO after recovery.</td></tr>
 <tr><th scope="row">Open items / contact</th><td>For an actual class demo, the training app owner must supply the authorized environment, evidence for its exact version, and the real approved backup/restore runbook. No credentials or private records belong here.</td></tr>
 </tbody></table></section>
