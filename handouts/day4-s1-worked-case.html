@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 4 S1 · Price-error worked case</title>
+<style>body{font:16px/1.45 system-ui,sans-serif;color:#211f1e;max-width:48rem;padding:1rem;margin:auto}h1,h2,h3{line-height:1.15}h2{border-left:4px solid #ad211c;padding-left:.65rem}pre{background:#f2efeb;padding:.65rem;white-space:pre-wrap}dt{font-weight:700}dd{margin:0 0 .55rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #666;padding:.4rem;text-align:left}a{color:#8c201c}@media print{body{font-size:11pt;padding:0}section,pre,table{break-inside:avoid}}</style>
+<main>
+<p>DAY 4 / SESSION 1 · SYNTHETIC CASE</p>
+<h1>What does the price-error evidence prove?</h1>
+<p>Use this offline if the practice app or tested read-only setup isn’t available. Nothing here is evidence about a participant app or a live service. No tools or edits are needed.</p>
+<section id="evidence"><h2>Inspect two pieces of evidence</h2>
+<p><strong>A · Fictional file excerpt:</strong> <code>practice_price.py</code>, line 18, in the unavailable-price branch. This line describes what that branch sends to the browser.</p>
+<pre>18  Send to the browser: “Price unavailable (internal source: [redacted]).”</pre>
+<p><strong>B · Prepared local response:</strong> “Price unavailable (internal source: [redacted]).” The matching text supports the local finding. It does not tell you what version or settings are live.</p>
+<p><strong>Which claim would you accept?</strong> “The prepared local response includes a staff-only label,” or “The public site sends this same response.” What evidence would you need for the second claim?</p></section>
+<section id="record"><h2>Leave a review record</h2>
+<p>Use these fields for the worked case or your own approved practice copy.</p>
+<table><thead><tr><th scope="col">Field</th><th scope="col">Worked example</th></tr></thead><tbody>
+<tr><th scope="row">Scope / claim</th><td>Local price-error case only. Its response includes an internal source label.</td></tr>
+<tr><th scope="row">Evidence</th><td>Prepared response B matches the message in <code>practice_price.py</code>, line 18.</td></tr>
+<tr><th scope="row">Decision</th><td>Propose a visitor-friendly message. Defer any edit in this exercise; require separate approval in an actual practice copy.</td></tr>
+<tr><th scope="row">Tests</th><td>Change not made. Error-response and normal price/last update checks: not run.</td></tr>
+<tr><th scope="row">Open items</th><td>Live behavior is unverified. The release owner still needs evidence for the exact candidate before publishing.</td></tr>
+</tbody></table></section>
+<p><a href="../decks/day4-s1.html#14">Back to pair practice</a> · <a href="../decks/day4-s2.html#10">See how the release owner uses this record</a></p>
+</main></html>
