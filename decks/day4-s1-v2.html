@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4 · Session 1 — Review one visitor-facing issue</title>
+<!-- Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--><style>
+@font-face { font-family:"Deck Noto Sans"; src:url(data:font/woff2;base64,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) format("woff2"); font-weight:100 900; font-display:swap; }
+</style>
+<style>
+/* Frontend Slides fixed stage, adapted to the approved 1600 × 900 reference. */
+:root { --slide-bg:#F5F3EE; --stage-bg:#202020; --ink:#202020; --red:#D93632; --text-red:#A92321; --gray:#686862; --rule:#D3D0C8; --soft:#E7E4DC; }
+* { box-sizing:border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; background:var(--stage-bg); }
+body { font:400 28px/1.49 "Deck Noto Sans", "Noto Sans", system-ui, sans-serif; color:var(--ink); }
+.deck-viewport { position:fixed; inset:0; overflow:hidden; background:var(--stage-bg); }
+.deck-stage { position:absolute; top:0; left:0; width:1600px; height:900px; overflow:hidden; transform-origin:0 0; background:var(--slide-bg); }
+.slide { position:absolute; inset:0; width:1600px; height:900px; overflow:hidden; display:block; visibility:hidden; opacity:0; pointer-events:none; background:var(--slide-bg); }
+.slide.active { visibility:visible; opacity:1; pointer-events:auto; z-index:1; animation:slide-in .18s ease-out; }
+@keyframes slide-in { from { opacity:.8; } to { opacity:1; } }
+.slide header { position:absolute; top:42px; left:64px; display:flex; align-items:center; gap:14px; font-size:19px; font-weight:700; color:var(--gray); }
+.slide header::before { content:""; width:42px; height:8px; background:var(--red); position:relative; top:6px; }
+h1 { position:absolute; top:116px; left:64px; width:1270px; min-height:152px; margin:0; font-size:58px; text-wrap:balance; font-weight:750; line-height:73px; letter-spacing:-.45px; }
+.slide::before, .slide::after { position:absolute; left:64px; right:64px; height:1px; background:var(--rule); content:""; }
+.slide::before { top:300px; height:2px; }
+.slide::after { top:802px; }
+.content { position:absolute; top:350px; left:64px; right:64px; bottom:126px; }
+.kicker, .eyebrow, .matrix caption { display:block; margin:0 0 20px; color:var(--text-red); font-size:18px; font-weight:750; letter-spacing:.025em; text-transform:uppercase; }
+.content p:not(.kicker) { margin:0; }
+.content h2 { margin:0 0 14px; font-size:39px; line-height:1.18; letter-spacing:-.45px; }
+.content .cue { margin-top:34px !important; color:var(--text-red); font-size:25px; font-weight:720; }
+.slide footer { position:absolute; right:64px; top:838px; font-size:16px; color:var(--gray); white-space:nowrap; }
+.statement { --slide-bg:#202020; --ink:#F5F3EE; --gray:#C4C1BA; --rule:#605E58; color:var(--ink); }
+.statement h1 { top:132px; width:1380px; font-size:84px; line-height:1.13; letter-spacing:-1.4px; text-wrap:initial; }
+.statement::before { display:none; }
+.statement .content { top:443px; }
+:focus-visible span:first-child { text-decoration:underline; text-underline-offset:.2em; }
+.resource-index small { font-size:25px; font-weight:400; }
+.resource-index a span:last-child { color:var(--text-red); text-align:right; }
+.prompt-layout { top:330px; }
+.prompt { margin:0; padding:21px 33px 26px; border-left:6px solid var(--red); background:var(--ink); color:var(--slide-bg); user-select:text; }
+.prompt .kicker { margin-bottom:12px; color:#FF827D; }
+.prompt p:not(.kicker) { margin:0 0 12px; }
+.prompt p:last-child { margin:0; }
+.finding { display:grid; grid-template-columns:2fr 1fr; align-items:center; gap:67px; }
+.paper { background:var(--soft); padding:28px 30px; }
+.paper dl { display:grid; grid-template-columns:145px minmax(0,1fr); gap:15px 20px; margin:0; }
+.paper dt { font-weight:750; }
+.paper dd { margin:0; }
+.margin-note { border-left:3px solid var(--red); padding-left:26px; }
+.fork { max-width:1120px; margin:0 auto; padding-top:8px; text-align:center; }
+.fork > h2 { margin-bottom:17px; }
+.fork svg { display:block; width:100%; height:90px; margin-bottom:12px; fill:none; stroke:var(--red); stroke-width:4; }
+.outcomes { display:grid; grid-template-columns:1fr 1fr; }
+.outcomes .kicker { margin-bottom:4px; }
+.outcomes p:not(.kicker) { font-size:31px; font-weight:700; }
+.diff { background:var(--soft); padding:23px 0 8px; }
+.diff .kicker { padding:0 30px; }
+.diff > div { display:grid; grid-template-columns:220px 1fr; align-items:center; min-height:71px; padding:0 30px; border-top:1px solid var(--rule); }
+.diff strong { color:var(--text-red); }
+.diff strong span { margin-left:12px; color:var(--ink); }
+.verify ul { list-style:none; padding:0; margin:0; }
+.verify li { display:grid; grid-template-columns:65px 1fr; align-items:center; padding:18px 0; border-bottom:1px solid var(--rule); }
+.verify li:first-child { border-top:2px solid var(--ink); }
+.verify li::before { content:''; width:27px; height:27px; border:3px solid var(--text-red); }
+.verify li > div { display:grid; grid-template-columns:350px 1fr; align-items:baseline; }
+.verify h2 { margin:0; }
+.practice-steps { counter-reset:practice; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:2px solid var(--ink); }
+.practice-steps li { counter-increment:practice; padding:21px 30px 0 0; }
+.practice-steps li + li { border-left:1px solid var(--rule); padding-left:25px; }
+.practice-steps li::before { content:counter(practice, decimal-leading-zero); display:block; margin-bottom:16px; color:var(--text-red); font-size:58px; font-weight:750; line-height:1; }
+.quote { margin:0; padding:27px 32px; border-top:4px solid var(--red); background:var(--soft); color:var(--ink); }
+.statement .quote { --soft:#2D2D2D; }
+.quote figcaption { font-size:18px; font-weight:750; text-transform:uppercase; letter-spacing:.025em; }
+.quote strong { display:block; margin:6px 0; font-size:66px; letter-spacing:-.045em; }
+.quote small { display:block; font-size:24px; }
+.opener .quote { position:absolute; right:0; top:0; width:410px; }
+.opener .hero-lead { max-width:930px; }
+.flow-layout .flow { margin-top:0; }
+.flow-layout .flow li { min-height:114px; padding:21px 26px; }
+.flow-layout .flow li::after { top:18px; }
+.validation-evidence { margin:21px 0 0; }
+.validation-evidence img { display:block; width:1150px; height:auto; }
+.asset-credit { position:absolute; left:64px; top:838px; font-size:16px; color:var(--gray); }
+.audit { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:84px; align-items:start; }
+.rack { margin:0; }
+.rack img { display:block; width:100%; height:344px; object-fit:cover; object-position:50% 75%; }
+.rack figcaption { margin-top:8px; font-size:18px; }
+.diff .unchanged { border-left:6px solid var(--ink); }
+.verify-layout .quote { position:absolute; top:132px; right:0; width:388px; padding:15px 23px; }
+.verify-layout .quote strong { font-size:46px; }
+.verify-layout .quote small { font-size:21px; }
+.verify li > div { grid-template-columns:290px 1fr; }
+.verify-layout .verify { width:1040px; }
+img, video, canvas, svg { max-width:100%; max-height:100%; }
+:focus-visible { outline:3px solid var(--red); outline-offset:5px; }
+.deck-controls { position:fixed; top:8px; right:8px; z-index:10; display:flex; gap:6px; align-items:center; padding:5px; border-radius:6px; background:var(--slide-bg); opacity:1; }
+.deck-controls:hover, .deck-controls:focus-within { opacity:1; }
+@media (pointer:coarse) { .deck-controls { opacity:1; } }
+button { border:1px solid var(--ink); border-radius:4px; min-height:36px; padding:4px 9px; background:var(--slide-bg); color:var(--ink); font:inherit; font-size:14px; cursor:pointer; }
+button:hover:not(:disabled) { background:var(--soft); }
+button:disabled { opacity:.45; cursor:default; }
+.sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+dialog { width:min(680px, calc(100% - 32px)); max-height:calc(100% - 32px); overflow:auto; border:1px solid var(--ink); border-radius:6px; background:var(--slide-bg); color:var(--ink); padding:20px 24px; font-size:17px; }
+dialog::backdrop { background:#202020aa; }
+dialog header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+dialog h2 { font-size:22px; margin:0; }
+#notes-body ol { padding-left:24px; }
+#notes-body li { margin-bottom:8px; }
+@media (prefers-reduced-motion:reduce) { .slide.active { animation:none; } }
+@page { size:1600px 900px; margin:0; }
+@media print {
+  html, body { width:1600px; height:auto; overflow:visible; background:#fff; }
+  .deck-viewport { position:static; overflow:visible; }
+  .deck-stage { position:static; width:auto; height:auto; transform:none !important; overflow:visible; }
+  .slide { position:relative; display:block; visibility:visible; opacity:1; pointer-events:auto; break-after:page; break-inside:avoid; animation:none !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .slide:last-child { break-after:auto; }
+  .deck-controls, dialog, dialog::backdrop, .sr-only { display:none !important; }
+}
+
+.slide .content { top:336px; }
+.statement .content { top:443px; }
+.diagram { height:100%; margin:0; display:flex; flex-direction:column; justify-content:center; }
+.diagram figcaption { font-size:22px; font-weight:750; text-transform:uppercase; letter-spacing:.05em; color:var(--text-red); margin-bottom:19px; }
+.statement .diagram { --soft:#2D2D2D; --text-red:#FF827D; }
+.track { display:flex; gap:18px; align-items:stretch; }
+.node { flex:1; min-width:0; min-height:195px; background:var(--soft); border-top:4px solid var(--ink); padding:22px 26px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+.node:last-child { border-color:var(--red); }
+.node strong { font-size:38px; line-height:1.15; font-weight:750; letter-spacing:-.02em; }
+.node small { font-size:24px; line-height:1.35; margin-top:10px; }
+.symbol { height:58px; width:58px; margin-bottom:13px; color:var(--text-red); }
+.join { align-self:center; color:var(--text-red); font-size:50px; font-weight:750; }
+.diagram.split .track { gap:0; border-bottom:1px solid var(--rule); }
+.diagram.split .node { background:transparent; }
+.diagram.split .node + .node { border-left:1px solid var(--rule); }
+.diagram.single .node { max-width:960px; min-height:240px; padding-left:40px; }
+.diagram.single .node strong { font-size:60px; }
+.diagram.record .track { flex-direction:column; gap:0; max-width:1200px; }
+.diagram.record .node { min-height:86px; flex-direction:row; align-items:center; justify-content:flex-start; gap:24px; padding-block:12px; border-top:1px solid var(--rule); }
+.diagram.record .node:first-child { border-top:4px solid var(--ink); }
+.diagram.record .symbol { width:44px; height:44px; margin:0; }
+.diagram.record .node strong { width:340px; font-size:32px; }
+.diagram.record .node small { margin:0; }
+.practice .diagram { height:auto; }
+.practice .node { min-height:170px; }
+.practice .node strong { font-size:33px; }
+.practice-actions { display:flex; align-items:center; gap:16px; margin-top:22px; }
+.practice-actions button { font-size:23px; min-height:53px; padding:8px 19px; border-radius:2px; font-weight:750; }
+.practice-actions #copy-prompt { background:var(--ink); color:var(--slide-bg); }
+#copy-status { font-size:20px; }
+#practice-text { display:block; width:100%; height:min(53vh,30rem); resize:vertical; padding:12px; border:1px solid var(--gray); background:#fff; color:var(--ink); font:inherit; line-height:1.5; }
+@media print { .practice-actions { display:none; } }
+</style>
+</head>
+<body>
+<nav class="deck-controls" aria-label="Presentation controls">
+  <button type="button" id="prev" aria-label="Previous slide">←</button>
+  <button type="button" id="next" aria-label="Next slide">→</button>
+  <button type="button" id="notes" aria-keyshortcuts="N">Notes</button>
+  <button type="button" id="help" aria-keyshortcuts="?" aria-label="Keyboard shortcuts">?</button>
+</nav>
+<div class="deck-viewport"><main class="deck-stage" aria-label="Day 4, Session 1: Review one visitor-facing issue">
+<!-- Slide word counts and exceptions (approved titles; visible non-title text).
+Includes deck labels, figure captions and practice buttons. Excludes punctuation-only marks, browser controls, speaker notes, and the separately opened practice dialog.
+Slide | Title | Words | Budget | Exception
+01 | Before you share your app, look at it as a visitor. | 19 | 40 | None
+02 | A visitor needs a clear message when something goes wrong. | 15 | 40 | None
+03 | Some details belong with the team, not on a visitor’s screen. | 17 | 40 | None
+04 | OpenCode can inspect a practice copy without changing it. | 22 | 40 | None
+05 | A useful review tells you who might be affected. | 22 | 40 | None
+06 | An example is not proof about your own app. | 26 | 40 | None
+07 | You can ask for a clearer explanation before deciding. | 16 | 40 | None
+08 | You can approve one small change at a time. | 18 | 40 | None
+09 | A good fix still lets the normal task work. | 25 | 40 | None
+10 | “Not checked” is a useful result. | 20 | 40 | None
+11 | You do not have to say yes. | 20 | 40 | None
+12 | Your review ends with a decision and a reason. | 24 | 40 | None
+13 | Now review one issue with OpenCode. | 22 | 60 | None
+Prompt dialog: 266 words. Kept together for copying; never displayed on slides 1–12 or in the default slide view.
+Fictional material: The Financial App price outage and all example outcomes are illustrations, not findings.
+Browser checks test the deck, not the practice workflow.
+-->
+<section class="slide statement active" id="slide-1" aria-labelledby="title-1">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-1">Before you share your app, look at it as a visitor.</h1>
+  <div class="content">
+    <figure class="diagram flow"><figcaption>Fictional Financial App</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8H44V39H4Z M4 16H44 M10 12H11 M16 12H17 M11 31L18 24L24 28L36 21"/></svg><strong>Open the app</strong></div><span class="join" aria-hidden="true">→</span><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24Q24 1 46 24Q24 47 2 24Z M24 17A7 7 0 1 1 23.99 17"/></svg><strong>Look for a price</strong></div><span class="join" aria-hidden="true">→</span><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4L46 42H2Z M24 17V29 M24 34V36"/></svg><strong>Price unavailable</strong></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 01</footer>
+  <template class="speaker-notes" data-minutes="4"><p>00–04 min · Talk</p><p>Give people a moment to imagine checking a price before a meeting. Ask what they need to know when the number is missing. Hear two answers before moving on. Keep the role on the visitor side of the screen. This is a made-up Financial App, not a review of anyone’s work.</p></template>
+</section>
+<section class="slide" id="slide-2" aria-labelledby="title-2">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-2">A visitor needs a clear message when something goes wrong.</h1>
+  <div class="content">
+    <figure class="diagram single"><figcaption>Fictional Financial App</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4L46 42H2Z M24 17V29 M24 34V36"/></svg><strong>Price unavailable.</strong><small>Try again later.</small></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 02</footer>
+  <template class="speaker-notes" data-minutes="5"><p>04–09 min · Talk</p><p>Read the example in the same tone you would use with a customer. In pairs, ask one person to explain what happened and the other to say what they would do next. Discuss whether “Something went wrong” would give them enough context. A missing price should not read as a price of zero.</p></template>
+</section>
+<section class="slide" id="slide-3" aria-labelledby="title-3">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-3">Some details belong with the team, not on a visitor’s screen.</h1>
+  <div class="content">
+    <figure class="diagram split"><figcaption>One failure, two audiences</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6A8 8 0 1 1 23.99 6 M8 42V38A16 14 0 0 1 40 38V42Z"/></svg><strong>Visitor</strong><small>Price unavailable</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H31L39 12V44H10Z M30 4V13H39 M16 22H33 M16 28H33 M16 34H28"/></svg><strong>Team</strong><small>Technical details</small></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 03</footer>
+  <template class="speaker-notes" data-minutes="5"><p>09–14 min · Talk</p><p>Point to both sides. The visitor needs a clear message. The team may need a restricted record of the failure to investigate it. Ask which side should get a technical explanation and why. Staff-only information should stay staff-only; don’t put private values into an example or a screenshot.</p></template>
+</section>
+<section class="slide" id="slide-4" aria-labelledby="title-4">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-4">OpenCode can inspect a practice copy without changing it.</h1>
+  <div class="content">
+    <figure class="diagram split"><figcaption>Review boundary</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12H19L24 17H45V39H3Z M3 21H45"/></svg><strong>Approved local copy</strong><small>Made-up data only</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H39V43H9Z M15 21V14A9 9 0 0 1 33 14V21 M24 28V36"/></svg><strong>Outside the review</strong><small>Live site, credentials, edits</small></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 04</footer>
+  <template class="speaker-notes" data-minutes="5"><p>14–19 min · Talk</p><p>Show where a facilitator would point learners to their approved local copy. Use a clean copy with sample data, no real credentials, and read-only controls for the review. A chat instruction isn’t a permission setting. If the facilitator cannot restrict access, use the class illustration instead. Planning comes before opening the copy.</p></template>
+</section>
+<section class="slide" id="slide-5" aria-labelledby="title-5">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-5">A useful review tells you who might be affected.</h1>
+  <div class="content">
+    <figure class="diagram record"><figcaption>Illustrative finding</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24Q24 1 46 24Q24 47 2 24Z M24 17A7 7 0 1 1 23.99 17"/></svg><strong>Where</strong><small>Price panel</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6A8 8 0 1 1 23.99 6 M8 42V38A16 14 0 0 1 40 38V42Z"/></svg><strong>Who</strong><small>Visitors checking a price</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4L46 42H2Z M24 17V29 M24 34V36"/></svg><strong>When</strong><small>Price fails to load</small></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 05</footer>
+  <template class="speaker-notes" data-minutes="5"><p>19–24 min · Talk</p><p>Read the three rows aloud. The purpose of a finding is to show the owner where to look and who experiences the issue. In pairs, ask which row is missing from a vague report that says only “the dashboard has an error.” Remind everyone that the three rows here are a model of a finding, not an observation.</p></template>
+</section>
+<section class="slide" id="slide-6" aria-labelledby="title-6">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-6">An example is not proof about your own app.</h1>
+  <div class="content">
+    <figure class="diagram split"><figcaption>Two different kinds of information</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8H44V39H4Z M4 16H44 M10 12H11 M16 12H17 M11 31L18 24L24 28L36 21"/></svg><strong>Class example</strong><small>Shows what could happen</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H31L39 12V44H10Z M30 4V13H39 M16 22H33 M16 28H33 M16 34H28"/></svg><strong>Evidence from your copy</strong><small>Shows what was observed</small></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 06</footer>
+  <template class="speaker-notes" data-minutes="5"><p>24–29 min · Talk</p><p>Ask which side a slide mockup belongs on. Then ask about a note from the approved copy with a specific file location and an explanation of what it shows. That can support a finding about the copy, but reading the file is not the same as watching the app run. If the evidence is missing, call it unchecked.</p></template>
+</section>
+<section class="slide" id="slide-7" aria-labelledby="title-7">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-7">You can ask for a clearer explanation before deciding.</h1>
+  <div class="content">
+    <figure class="diagram flow"><figcaption>Make sense of the finding</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H31L39 12V44H10Z M30 4V13H39 M16 22H33 M16 28H33 M16 34H28"/></svg><strong>Observation</strong></div><span class="join" aria-hidden="true">→</span><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 15A11 11 0 0 1 35 15C35 24 24 24 24 32 M24 39V42"/></svg><strong>Clarification</strong></div><span class="join" aria-hidden="true">→</span><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6A8 8 0 1 1 23.99 6 M8 42V38A16 14 0 0 1 40 38V42Z"/></svg><strong>Your decision</strong></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 07</footer>
+  <template class="speaker-notes" data-minutes="5"><p>29–34 min · Talk</p><p>Have one partner describe the made-up issue without technical terms. The other should say what they still don’t understand. Listen for uncertainty about where the observation came from or whether visitors can see it. Take two examples. The owner can pause and get an answer before agreeing to anything.</p></template>
+</section>
+<section class="slide" id="slide-8" aria-labelledby="title-8">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-8">You can approve one small change at a time.</h1>
+  <div class="content">
+    <figure class="diagram split"><figcaption>Illustrative scope</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42L9 30L34 5L43 14L18 39Z M28 11L37 20"/></svg><strong>Change</strong><small>Visitor’s price error message</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H39V43H9Z M15 21V14A9 9 0 0 1 33 14V21 M24 28V36"/></svg><strong>Keep</strong><small>Normal price display</small></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 08</footer>
+  <template class="speaker-notes" data-minutes="5"><p>34–39 min · Talk</p><p>Return to the two audiences. A supported fix might only change what visitors see when the price is unavailable. Ask what would be outside that change, such as changing how a valid price is formatted. Before any edit or command, the learner approves the exact action. A new action needs a new decision.</p></template>
+</section>
+<section class="slide" id="slide-9" aria-labelledby="title-9">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-9">A good fix still lets the normal task work.</h1>
+  <div class="content">
+    <figure class="diagram split"><figcaption>Two local checks · expected results</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4L46 42H2Z M24 17V29 M24 34V36"/></svg><strong>Price fails</strong><small>Clear message, no internal details</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25L18 38L43 11"/></svg><strong>Price loads</strong><small>Normal price is visible</small></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 09</footer>
+  <template class="speaker-notes" data-minutes="5"><p>39–44 min · Talk</p><p>Ask each pair to describe one thing they would actually observe in each case. Keep the checks on the approved local sample copy. Never interrupt a live service to create a failure. If there is no approved and safe way to check a case with sample data, leave it unchecked. These are expected results, not checks already performed.</p></template>
+</section>
+<section class="slide" id="slide-10" aria-labelledby="title-10">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-10">“Not checked” is a useful result.</h1>
+  <div class="content">
+    <figure class="diagram record"><figcaption>Example review record</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H31L39 12V44H10Z M30 4V13H39 M16 22H33 M16 28H33 M16 34H28"/></svg><strong>Observed</strong><small>File reviewed</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 15A11 11 0 0 1 35 15C35 24 24 24 24 32 M24 39V42"/></svg><strong>Not checked</strong><small>App running in a browser</small></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 10</footer>
+  <template class="speaker-notes" data-minutes="4"><p>44–48 min · Talk</p><p>The record shows a file review only. Ask whether it can settle what a browser actually displayed. Have learners name one useful next check without implying that it happened. A short record like this helps the next person pick up the work.</p></template>
+</section>
+<section class="slide" id="slide-11" aria-labelledby="title-11">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-11">You do not have to say yes.</h1>
+  <div class="content">
+    <figure class="diagram split"><figcaption>Decision exercise · no evidence from your copy</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25L18 38L43 11"/></svg><strong>Approve one fix</strong></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H18V42H8Z M30 6H40V42H30Z"/></svg><strong>Pause the review</strong></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 11</footer>
+  <template class="speaker-notes" data-minutes="5"><p>48–53 min · Talk</p><p>Give learners a minute to pick a side and explain it to a partner. The class has an illustration, but no evidence from their copy. Pause is the supported choice here. Ask what evidence would let them make a different decision. Don’t treat a no as an unfinished exercise.</p></template>
+</section>
+<section class="slide" id="slide-12" aria-labelledby="title-12">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-12">Your review ends with a decision and a reason.</h1>
+  <div class="content">
+    <figure class="diagram record"><figcaption>Illustrative handoff</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H18V42H8Z M30 6H40V42H30Z"/></svg><strong>Decision</strong><small>No change today</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H31L39 12V44H10Z M30 4V13H39 M16 22H33 M16 28H33 M16 34H28"/></svg><strong>Reason</strong><small>No evidence from this copy</small></div>
+<div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24Q24 1 46 24Q24 47 2 24Z M24 17A7 7 0 1 1 23.99 17"/></svg><strong>Next check</strong><small>Local sample only</small></div></div></figure>
+    
+  </div>
+  <footer>APP REVIEW / 12</footer>
+  <template class="speaker-notes" data-minutes="4"><p>53–57 min · Talk</p><p>Ask pairs to give a handoff with a decision and a reason. Add one next check if it helps. The person listening should be able to tell which checks happened, which didn’t, and whether anything changed. This review covers one question and does not certify that the app is secure.</p></template>
+</section>
+<section class="slide practice" id="slide-13" aria-labelledby="title-13">
+  <header>DAY 04 / SESSION 01</header>
+  <h1 id="title-13">Now review one issue with OpenCode.</h1>
+  <div class="content">
+    <figure class="diagram flow"><figcaption>60-minute practice</figcaption><div class="track"><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12H19L24 17H45V39H3Z M3 21H45"/></svg><strong>Set the boundary</strong></div><span class="join" aria-hidden="true">→</span><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24Q24 1 46 24Q24 47 2 24Z M24 17A7 7 0 1 1 23.99 17"/></svg><strong>Review evidence</strong></div><span class="join" aria-hidden="true">→</span><div class="node"><svg class="symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H18V42H8Z M30 6H40V42H30Z"/></svg><strong>Decide and report</strong></div></div></figure>
+    <div class="practice-actions"><button type="button" id="copy-prompt">Copy practice prompt</button> <button type="button" id="view-prompt">View prompt</button> <span id="copy-status" role="status"></span></div>
+  </div>
+  <footer>APP REVIEW / 13</footer>
+  <template class="speaker-notes" data-minutes="3"><p>57–60 min · Talk</p><p>Use the talk time to point out Copy practice prompt and View prompt. Learners use plain language in OpenCode; they don’t need to learn terminal syntax. Explain the difference between here and class practice: the deck hasn’t run the review.</p><p>60-minute practice: 0–10 min, confirm the approved local sample copy and review permissions; open the prompt. 10–25 min, discuss the read-only plan and approve it only if the scope is clear. 25–40 min, evaluate the evidence and ask questions. 40–50 min, decide whether to approve one supported change and verify only approved actions; a no or blocked check is fine. 50–60 min, share a decision, a reason, and one next check. If the copy or permissions aren’t available, rehearse the decision with the illustration and report the review as not performed.</p></template>
+</section>
+</main></div>
+<div id="slide-status" class="sr-only" role="status"></div>
+<dialog id="panel" aria-labelledby="panel-title">
+  <header><h2 id="panel-title"></h2><form method="dialog"><button autofocus>Close</button></form></header>
+  <div id="notes-body"></div>
+</dialog>
+<template id="practice-prompt">Help me review one issue in my training app. Reply in my language. If you’re unsure which language I prefer, ask. Explain one decision at a time.
+
+1. Start with a read-only plan for the local practice copy I approve. It must contain sample data only. Don’t open files yet, access a live site or credentials, run commands, or make edits. If you can’t stay within those limits, tell me and pause. STOP and wait for my explicit yes to review this copy.
+
+2. Review only whether a failed price load may show visitors internal technical details. Use read-only inspection of the approved copy. Don’t try to trigger a failure on a live site. Say where the evidence comes from and who might be affected. Keep any illustration separate from evidence and don’t invent findings. Say if the evidence is missing. STOP so I can ask questions.
+
+3. Once I’m ready to decide, propose the smallest fix supported by the evidence. Explain what stays unchanged and how we would safely check both a failed price load and a normal one using local sample data. If no fix is supported, say so. Before any edit or command, name the exact action and why it is needed. STOP for my explicit yes to that specific action. No is a valid answer. Do only what I approve and ask again if the action changes.
+
+4. Finish with the decision and reason, what was observed, what wasn’t checked, and one thing I can check myself. This is not a pentest or a security guarantee. Do not commit, push, or publish.</template>
+<script>
+(() => {
+  const stage = document.querySelector('.deck-stage');
+  const slides = [...stage.querySelectorAll('.slide')];
+  const prev = document.querySelector('#prev');
+  const next = document.querySelector('#next');
+  const panel = document.querySelector('#panel');
+  const panelTitle = document.querySelector('#panel-title');
+  const panelBody = document.querySelector('#notes-body');
+  const status = document.querySelector('#slide-status');
+  const fromHash = () => /^#\d+$/.test(location.hash) ? Number(location.hash.slice(1))-1 : 0;
+  let current = 0;
+
+  function fit() {
+    const scale = Math.min(innerWidth / 1600, innerHeight / 900);
+    stage.style.transform = `translate(${(innerWidth - 1600*scale)/2}px, ${(innerHeight - 900*scale)/2}px) scale(${scale})`;
+  }
+
+  function show(index) {
+    current = Math.min(slides.length-1, Math.max(0, index));
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === current);
+      slide.inert = i !== current;
+    });
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length-1;
+    status.textContent = `Slide ${current+1} of ${slides.length}: ${slides[current].querySelector('h1').textContent}`;
+    history.replaceState(null, '', `#${current+1}`);
+  }
+
+  function openPanel(notes) {
+    if (panel.open) return;
+    if (notes) {
+      panelTitle.textContent = `Speaker notes · ${current+1} / ${slides.length}`;
+      panelBody.replaceChildren(slides[current].querySelector('template').content.cloneNode(true));
+    } else {
+      panelTitle.textContent = 'Keyboard shortcuts';
+      panelBody.innerHTML = '<p>Next: Right, Down, Page Down, or Space.<br>Previous: Left, Up, Page Up, or Shift+Space.<br>First / last: Home / End.<br>Speaker notes: N. Close notes: Esc.</p><p>Use Tab to reach the presentation and slide controls. Print to save all slides.</p>';
+    }
+    panel.showModal();
+  }
+
+  const copy = document.querySelector('#copy-prompt');
+  const view = document.querySelector('#view-prompt');
+  const copyStatus = document.querySelector('#copy-status');
+  const promptText = document.querySelector('#practice-prompt').content.textContent;
+  function openPractice(select = false) {
+    if (current !== slides.length - 1 || panel.open) return;
+    panelTitle.textContent = 'Practice prompt';
+    const hint = document.createElement('p');
+    hint.id = 'practice-hint';
+    hint.textContent = select ? 'Clipboard unavailable. The text is selected. Copy it using your device’s copy control.' : 'Read or select the prompt below.';
+    const text = document.createElement('textarea');
+    text.id = 'practice-text';
+    text.readOnly = true;
+    text.value = promptText;
+    text.setAttribute('aria-label', 'Practice prompt text');
+    text.setAttribute('aria-describedby', hint.id);
+    panelBody.replaceChildren(hint, text);
+    panel.showModal();
+    if (select) { text.focus(); text.select(); }
+  }
+  view.addEventListener('click', () => openPractice());
+  copy.addEventListener('click', async () => {
+    copyStatus.textContent = '';
+    try {
+      await navigator.clipboard.writeText(promptText);
+      copyStatus.textContent = 'Copied. Paste into OpenCode.';
+    } catch {
+      openPractice(true);
+    }
+  });
+
+  prev.addEventListener('click', () => { show(current-1); if (prev.disabled) next.focus(); });
+  next.addEventListener('click', () => { show(current+1); if (next.disabled) prev.focus(); });
+  document.querySelector('#notes').addEventListener('click', () => openPanel(true));
+  document.querySelector('#help').addEventListener('click', () => openPanel(false));
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => show(fromHash()));
+  addEventListener('keydown', (event) => {
+    if (panel.open || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    const {key, target} = event;
+    if (target.isContentEditable || target.matches?.('input, textarea, select')) return;
+    if (key === ' ' && target.closest?.('button, a')) return;
+    if (['ArrowRight','ArrowDown','PageDown'].includes(key) || (key === ' ' && !event.shiftKey)) show(current+1);
+    else if (['ArrowLeft','ArrowUp','PageUp'].includes(key) || (key === ' ' && event.shiftKey)) show(current-1);
+    else if (key === 'Home') show(0);
+    else if (key === 'End') show(slides.length-1);
+    else if (key.toLowerCase() === 'n') openPanel(true);
+    else if (key === '?') openPanel(false);
+    else return;
+    event.preventDefault();
+  });
+  fit();
+  show(fromHash());
+})();
+</script>
+</body>
+</html>
