@@ -56,19 +56,16 @@ pinned [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-s
 - [Outlines](docs/outlines/) and [slide copy](docs/copy/)
 - [Project log](docs/project-log.md)
 
-## Check the visual track decks
+## Day 4 teaching materials and checks
+
+- [S1 worked case and review record](handouts/day4-s1-worked-case.html)
+- [S2 staged release run sheet and filled handoff](handouts/day4-s2-run-sheet.html)
 
 ```bash
-node tools/day4-deck-check.mjs                 # all three decks and the sheets
-node tools/day4-deck-check.mjs --only=s3       # one deck: s1, s2, s3, or sheets
-node tools/day4-s3-sync.mjs --check            # Session 3 keeps each slide twice; this confirms the copies match
+python tools/check_day4_continuity.py
 ```
 
-Session 3 stores every slide both as a section and in its `deck-data` JSON. After
-editing a Session 3 section, run `node tools/day4-s3-sync.mjs` to rebuild the JSON copy.
-
-The practice prompts in all three visual track decks are untested and are labelled so.
-Rehearse them before class.
+The check covers the current course links, Day 4 slide anchors and session durations. The older visual-track checker still targets earlier filenames. Rehearse the lead-in practice prompts and test read-only access before teaching S1. Use the staged run sheet for S2 unless an isolated, authorized demo has been rehearsed.
 
 ## Open items
 

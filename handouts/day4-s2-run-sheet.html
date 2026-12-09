@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 4 S2 · Staged deployment run sheet</title>
+<style>body{font:16px/1.42 system-ui,sans-serif;color:#211f1e;max-width:52rem;padding:1rem;margin:auto}h1,h2{line-height:1.14}h2{border-left:4px solid #ad211c;padding-left:.65rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #666;padding:.4rem;text-align:left}a{color:#8c201c}.label{font-weight:700;color:#8c201c}@media print{body{font-size:11pt;padding:0}section,table{break-inside:avoid}#handoff{break-before:page}}</style>
+<main><p class="label">DAY 4 / SESSION 2 · STAGED, NOT LIVE</p><h1>Release one version and prove a watchlist item survives</h1>
+<p>Read this alongside the deck. Learners judge the owner’s decisions; only the facilitator demonstrates. Read the staged views as written when an approved demo is unavailable. The address, versions, records and outcomes are fictional. Do not connect to the example address or deploy the local-only Finance Lab.</p>
+<section id="launch"><h2>From review to launch</h2>
+<table><thead><tr><th scope="col">Read or show</th><th scope="col">Ask the room</th></tr></thead><tbody>
+<tr><th scope="row">Demo A · Hold</th><td>The <a href="day4-s1-worked-case.html#record">S1 record</a> supports a local finding; deployed error behavior has no evidence. Do we publish Demo A? No: the required check is open.</td></tr>
+<tr><th scope="row">Demo B · Before</th><td>Different candidate, separate decision. In the staged preflight, the error check for this candidate shows only “Price unavailable. Try again later.” The approved address still shows an earlier approved version, not Demo A or Demo B.</td></tr>
+<tr><th scope="row">Demo B · After</th><td>The staged service view and page version both show <strong>Demo B</strong> at <strong>app.example.invalid</strong>. Does the version match what the owner approved? This is the point where deployment is shown, not the point where we declare it passed.</td></tr>
+<tr><th scope="row">Demo B · Verify</th><td>Using the ordinary demo role, sign-in succeeds; saving the synthetic watchlist item <strong>DEMO</strong> succeeds; DEMO is still present after the staged app-service restart and a fresh sign-in. A restricted admin action is refused. Repeat what was checked and what wasn’t.</td></tr>
+<tr><th scope="row">Alternate failure · not the successful run</th><td>Proxy: request f7 reached the app. App: request f7 save failed. This narrows the investigation without identifying a cause. Return to the successful branch before the update scenario.</td></tr>
+</tbody></table></section>
+<section id="handoff"><h2>Demo B · Filled handoff</h2>
+<p class="label">Illustrative only — no real system was checked.</p>
+<table><tbody>
+<tr><th scope="row">Owner / operator</th><td>Training app owner approves the release and decides on recovery; authorized facilitator operates the isolated demo.</td></tr>
+<tr><th scope="row">Scope / address</th><td>Financial App’s app-owned folder and service only; neighboring apps and shared settings stay untouched. Browser entry point: <code>app.example.invalid</code>. The owner’s trusted record identifies the assigned server and operator account.</td></tr>
+<tr><th scope="row">Approved version / evidence</th><td>Demo B shown in staged service status and at the hosted address. Demo A stays held; its open item is not silently marked passed.</td></tr>
+<tr><th scope="row">Recorded outcomes</th><td>Staged pass: public price-error message, ordinary sign-in and saving DEMO. Staged pass: reopen DEMO after the app service restarts. Staged pass: restricted admin action refused. Real environment: not tested.</td></tr>
+<tr><th scope="row">Recovery decision</th><td>Keep the previously approved code. Use the owner-approved restore instructions and rehearsed backup for the staged update; stop if old code cannot read the current records. The owner must assess records saved since backup before authorizing a restore. Reopen DEMO after recovery.</td></tr>
+<tr><th scope="row">Open items / contact</th><td>For an actual class demo, the training app owner must supply the authorized environment, evidence for its exact version, and the real approved backup/restore runbook. No credentials or private records belong here.</td></tr>
+</tbody></table></section>
+<p><a href="../decks/day4-s2.html#15">Back to the release check</a></p></main></html>
