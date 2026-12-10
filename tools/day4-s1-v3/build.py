@@ -50,7 +50,7 @@ P={
 }
 def icon(n,c=''): return f'<svg class="ic {c}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[n]}</svg>'
 SPARK='<svg class="spark" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M3 32 22 24 40 28 62 14 82 18 117 5"/></svg>'
-def price(): return f'<div class="pc ok"><small>Sample price</small><b>IDR 9,250</b>{SPARK}</div>'
+def price(update=''): return f'<div class="pc ok"><small>Sample price</small><b>IDR 9,250</b>{SPARK}{update}</div>'
 def err(m='Price unavailable',s='Try again later.'): return f'<div class="pc bad">{icon("warn")}<b>{m}</b>'+(f'<small>{s}</small>' if s else '')+'</div>'
 def phone(inner,cls=''): return f'<div class="phone {cls}" aria-hidden="true"><i class="notch"></i><div class="screen"><div class="appbar"><em></em>Financial App</div>{inner}<div class="ghost"><s></s><s></s></div></div></div>'
 def A(d): return f'data-a style="--d:{d}s"'
@@ -60,12 +60,12 @@ def prog(on):
     return '<ol class="prog" aria-label="Four steps">'+''.join(f'<li class="{"on" if i==on else ("done" if i<on else "")}">{n}</li>' for i,n in enumerate(STEPS))+'</ol>'
 
 def prog16():
-    return ('<ol class="prog p16" aria-label="Steps: Inspect is replaced by a second-agent check">'
-      '<li class="done">Review</li><li class="insp">Inspect</li>'
+    return ('<ol class="prog p16" aria-label="Steps: manual inspection is replaced by a second-agent check">'
+      '<li class="done">Review</li><li class="insp">Manual inspect</li>'
       '<li class="addn">Agent check</li><li>Decide</li><li>Verify</li></ol>')
 def prog5(on):
-    items=[('Review','done'),('Inspect','struck'),('Agent check','done'),('Decide','on' if on==0 else 'done'),('Verify','on' if on==1 else '')]
-    return '<ol class="prog" aria-label="Steps, with Inspect replaced by an agent check">'+''.join(f'<li class="{c}">{n}</li>' for n,c in items)+'</ol>'
+    items=[('Review','done'),('Manual inspect','struck'),('Agent check','done'),('Decide','on' if on==0 else 'done'),('Verify','on' if on==1 else '')]
+    return '<ol class="prog" aria-label="Steps, with manual inspection replaced by an agent check">'+''.join(f'<li class="{c}">{n}</li>' for n,c in items)+'</ol>'
 def ref(img,alt,txt): return f'<div class="ref" {A(1.8)}><img src="{img}" alt="{alt}"><span>{txt}</span></div>'
 
 S=[]
@@ -86,7 +86,7 @@ add('A working app can still have security holes.',f'''
   <div class="hole" {A(.9)}>{icon("warn")}<div><b>Errors</b><small>What visitors see when it fails</small></div></div>
   <div class="hole" {A(1.4)}>{icon("key")}<div><b>Keys</b><small>Private passwords for services</small></div></div>
   <div class="hole" {A(1.9)}>{icon("user")}<div><b>Roles</b><small>Who may do what</small></div></div>
-  <div class="hole" {A(2.4)}>{icon("cal")}<div><b>Dates</b><small>Input the app can’t use</small></div></div>
+  <div class="hole" {A(2.4)}>{icon("cal")}<div><b>Dates</b><small>A report ending before it starts</small></div></div>
  </div>
 </div>''',
 '<p><strong>Open (3 minutes)</strong></p><p>Ask what people look for on the dashboard before a client meeting. Point to the sample price in Indonesian rupiah (IDR). The price shows what the dashboard displayed on that visit. It does not tell you who can see the data, or where the app keeps its keys. Start with the approved, sanitized Financial App practice copy. If the app, baseline or restricted tools are not ready, use the prepared case. If the app has no roles or date filter, mark that check not applicable and say why.</p>',3)
@@ -107,7 +107,7 @@ add('Today you learn four starter checks and practise a safe review.',f'''
   <div class="ag" {A(.2)}><span class="n">Part 1</span><b>Learn four checks</b><ul class="four4"><li><b>Errors</b> what visitors see</li><li><b>Keys</b> private passwords</li><li><b>Roles</b> who may do what</li><li><b>Dates</b> input the app can’t use</li></ul></div>
   <div class="ag" {A(.7)}><span class="n">Part 2</span><b>Review with the agent</b><p>Read-only, on a practice copy.</p></div>
   <div class="ag hl" {A(1.2)}><span class="n">Part 3</span><b>Practise on your own app</b><p>On your own, or with your team.</p></div>
-  <div class="ag" {A(1.7)}><span class="n">Wrap-up</span><b>Write down what you found</b><p>Give the owner a short record.</p></div>
+  <div class="ag" {A(1.7)}><span class="n">Wrap-up</span><b>Write down what you found</b><p>One decision, backed by evidence.</p></div>
 </div>
 <div class="below"><div class="gloss" {A(2.2)}><span>Security has many more checks. These four are a safe place to start.</span></div></div>''',
 '<p><strong>Agenda (2 minutes)</strong></p><p>Be clear that security has many more checks than these four (for example software versions and hosting settings); these are a starting set. Say the promise: by the end each learner can run a careful review, explain one decision with evidence, and say what they could not check. Part 1 covers slides 8 to 12, Part 2 covers slides 13 to 19, practice is slide 20 (individuals and teams both follow the same steps) and the wrap-up is slide 21, where you write a short review record. Waiting or saying no is a valid result today.</p>',2)
@@ -116,20 +116,20 @@ add('Today you learn four starter checks and practise a safe review.',f'''
 add('Every review follows four steps: Review, Inspect, Decide, Verify.',f'''
 <div class="map4">
   <div class="f3">
-    <div class="st" {A(.2)}><div class="circ">{icon("search")}</div><b>Review</b><small>Ask the agent to look</small></div>
+    <div class="st" {A(.2)}><div class="circ">{icon("search")}</div><b>Review</b><small>Agent lists concerns</small></div>
     <div class="arr" {A(.5)}></div>
-    <div class="st" {A(.7)}><div class="circ">{icon("doc")}</div><b>Inspect</b><small>Check its evidence</small></div>
+    <div class="st" {A(.7)}><div class="circ">{icon("doc")}</div><b>Inspect</b><small>Check the evidence</small></div>
     <div class="arr" {A(1.0)}></div>
-    <div class="st" {A(1.2)}><div class="circ">{icon("scale")}</div><b>Decide</b><small>Fix, or wait</small></div>
+    <div class="st" {A(1.2)}><div class="circ">{icon("scale")}</div><b>Decide</b><small>You choose what to fix</small></div>
     <div class="arr" {A(1.5)}></div>
-    <div class="st" {A(1.7)}><div class="circ hi">{icon("test")}</div><b>Verify</b><small>Does it still work?</small></div>
+    <div class="st" {A(1.7)}><div class="circ hi">{icon("test")}</div><b>Verify</b><small>Check the fix and normal use</small></div>
   </div>
   <div class="gloss" {A(2.2)}><span><em>Agent</em> = an AI helper that can read your files and suggest changes.</span></div>
 </div>''',
 '<p><strong>The four steps (3 minutes)</strong></p><p>Point to the four steps: ask the agent to review a practice copy, inspect one finding, decide whether to approve one small fix, then verify what still works. A progress strip at the top of later slides shows where we are. We will follow one made-up example all session: what a visitor sees when a price fails to load. Define agent in one sentence; it is not a person and it does not know your live app.</p>',3)
 
 # 6 agent processing
-FILES=[("doc","app/db.py"),("doc","app/price_api.py"),("doc","config.py"),("doc","routes/settings.py"),("doc","reports.py"),("doc",".gitignore"),("doc","requirements.txt")]
+FILES=[("doc","app/db.py"),("doc","practice_price.py"),("doc","config.py"),("doc","routes/settings.py"),("doc","reports.py"),("doc",".gitignore"),("doc","requirements.txt")]
 def frow(n,d):
     e=d+.8
     return f'<li class="fr2" {A(d)}>{icon("doc")}<span class="cmd">{n}</span><i class="sp" style="--e:{e}s"></i><span class="okk" style="--e:{e}s">{icon("check")}</span></li>'
@@ -137,7 +137,7 @@ add('Ask the agent to review the app, and it works through your files.',f'''
 <div class="pic" style="--below:76px">
 <div class="agw">
   <div class="chatcol">
-    <div class="ubub" {A(.2)}><span class="lab">You</span><span class="typing" style="--n:60">Review this app for security problems.</span></div>
+    <div class="ubub" {A(.2)}><span class="lab">Watch only · read-only practice copy</span><span class="typing" style="--n:60">Review this practice copy. Read only; no edits.</span></div>
     <div class="skill" {A(2.4)}>{icon("bolt")}<span><b>Skill loaded</b><small>security-review</small></span></div>
     <ul class="stp">
       <li {A(3.0)}><i class="sp" style="--e:5s"></i><span class="okk" style="--e:5s">{icon("check")}</span>Reading the files</li>
@@ -146,13 +146,13 @@ add('Ask the agent to review the app, and it works through your files.',f'''
     </ul>
   </div>
   <div class="filecol" {A(2.8)}>
-    <span class="kicker">Your app’s files · illustrative</span>
+    <span class="kicker">Sample files</span>
     <ul class="fl2">{''.join(frow(n,3.2+k*.75) for k,(ic,n) in enumerate(FILES))}</ul>
     <div class="pbar"><i style="--s:3.0s"></i></div>
   </div>
 </div></div>
 <div class="below"><div class="gloss" {A(1.0)}><span><em>Skill</em> = a saved set of instructions the agent follows. It can take a few minutes.</span></div></div>''',
-'<p><strong>Watch the agent work (2 minutes)</strong></p><p>Do not talk over the animation at first; let it run. Then say what you saw: the learner asks for a security review in plain words, the agent loads a skill (a saved set of instructions for this kind of job), reads the files one by one, checks the four areas, and writes a findings list. Real tools differ in how this looks and how long it takes, from seconds to several minutes. Nothing was changed: this is a read-only review of a practice copy. The file names are made up. Press next to see what it comes back with.</p>',2,step=0)
+'<p><strong>Watch the agent work (2 minutes)</strong></p><p>This is a preview to watch, not a prompt to run now. Set and test the tool permissions on slide 13 before trying it. Then say what you saw: the learner asks for a security review in plain words, the agent loads a skill (a saved set of instructions for this kind of job), reads the files one by one, checks the four areas, and writes a findings list. Real tools differ in how this looks and how long it takes, from seconds to several minutes. Nothing was changed: this is a read-only review of a practice copy. The file names are made up. Press next to see what it comes back with.</p>',2,step=0)
 
 # 7 findings list
 def fnd(chk,ic,txt,loc,d,sev):
@@ -160,14 +160,14 @@ def fnd(chk,ic,txt,loc,d,sev):
 add('The agent comes back with a list of findings.',f'''
 <div class="pic" style="--below:76px">
 <ul class="fds">
-  {fnd("Errors","warn","Price errors show internal details","price_api.py:18",.3,"High")}
+  {fnd("Errors","warn","Price errors show internal details","practice_price.py:18",.3,"High")}
   {fnd("Keys","key","A service key is written in the code","config.py:4",.7,"High")}
   {fnd("Keys","key",".env is not in .gitignore",".gitignore",1.1,"High")}
   {fnd("Roles","user","Settings page doesn’t check the role","settings.py:22",1.5,"Medium")}
   {fnd("Dates","cal","An end before the start is accepted","reports.py:41",1.9,"Medium")}
-  {fnd("Other","bolt","One library is out of date","requirements.txt",2.3,"Low")}
+  {fnd("Other","bolt","Library version needs checking","requirements.txt",2.3,"Low")}
 </ul></div>
-<div class="below"><div class="gloss" {A(3.0)}><span>Illustrative. Not yet checked. Next: <em>what each one means</em>.</span></div></div>''',
+<div class="below"><div class="gloss"><span>Example claims, not yet checked.</span></div></div>''',
 '<p><strong>The findings list (2 minutes)</strong></p><p>This is what a review hands back: a list, not a verdict. Each row says which check it belongs to, what the agent thinks is wrong, how serious it thinks it is, and where to look. Point out three things. First, these are the agent’s claims; we have not checked any of them yet, and that is the Inspect step. Second, the list has a row that fits none of our four checks (an out-of-date library): security has more checks than we learn today. Third, the severity is the agent’s guess and the owner decides what matters. The list is made up. Now we go through what four of these rows mean and why each one is a problem, starting with the error message.</p>',2,step=0)
 
 # 6 errors
@@ -175,7 +175,7 @@ add('An error message can show visitors details meant for staff.',f'''
 <div class="pair">
   <div class="side" {A(.2)}>
     {phone(err('Error 500',''),'')}
-    <div class="tx"><div class="leakbox2" {A(1.0)}><span>db at 10.0.2.4</span><span>user: admin</span><span>file: app/db.py</span></div>
+    <div class="tx"><div class="leakbox2" {A(1.0)}><strong>Also visible to visitors</strong><span>Price unavailable<br>(internal source: [redacted])</span></div>
     <div class="badge no" {A(1.6)}>{icon("x")}Leaks details</div></div>
   </div>
   <div class="side" {A(.5)}>
@@ -187,14 +187,14 @@ add('An error message can show visitors details meant for staff.',f'''
 '<p><strong>Check 1 · Errors (5 minutes)</strong></p><p>Imagine opening the dashboard before a meeting and the price will not load. Read the right screen aloud. That is enough for a visitor. Details about what failed can help staff investigate but should not go to the visitor. AI-written code often prints the raw error on screen because that helps while building, so this is worth asking about on every AI-built app. The question to bring to the agent: does the app send technical details to the browser instead? We are not claiming this happens in anyone’s app. We will return to this same example when we inspect a finding on slide 15.</p>',5,step=0)
 
 # 7 keys
-add('Private keys belong in server settings, not in your code.',f'''
+add('Secret service keys belong in server settings, not in your code.',f'''
 <div class="pic">
 <div class="s3w">
   <div class="code cmd" {A(.2)}><span class="lab">Your code</span><span class="no3">{icon("x")}</span>
-    <div>price = get_price()</div><div><span class="k">API_KEY = "sk-91f3…"</span></div><div>show(price)</div></div>
+    <div>price = get_price()</div><div><span class="k">API_KEY = "FAKE-KEY"</span></div><div>show(price)</div></div>
   <div class="mv" {A(.8)} aria-hidden="true">{icon("key")}</div>
   <div class="code cmd env" {A(.6)}><span class="lab">.env (server settings)</span><span class="lk">{icon("lock")}</span><span class="no3 g">{icon("check")}</span>
-    <div># private settings</div><div><span class="k">APP_API_KEY=sk-91f3…</span></div></div>
+    <div># server-side only</div><div><span class="k">APP_API_KEY=FAKE-KEY</span></div></div>
 </div>
 </div>
 <div class="below"><div class="gloss" {A(1.4)}><span><em>Key</em> = a password that lets your app use a paid or private service.</span></div>{ref(IMG_GH,"GitHub’s sample warning identifies a secret on line 13 without showing its value.","GitHub Docs · CC BY 4.0 · cropped")}</div>''',
@@ -204,20 +204,20 @@ add('Private keys belong in server settings, not in your code.',f'''
 add('Keep your .env file out of Git, or everyone with the repo sees your keys.',f'''
 <div class="s4w" style="height:calc(100% - 66px)">
   <div class="lane" {A(.2)}>
-    <h3>No ignore rule<small>.env is uploaded</small></h3>
+    <h3>No ignore rule<small>.env can be added</small></h3>
     <div class="track4"><span class="env4 cmd">.env</span>
       <div class="repo" style="left:46%">{icon("branch")}Git repo</div>
-      <div class="res4" {A(1.2)}>{icon("eyes")}Everyone sees your keys</div></div>
+      <div class="res4" {A(1.2)}>{icon("eyes")}Repo readers could see keys</div></div>
   </div>
   <div class="lane safe" {A(.8)}>
-    <h3>Rule in <span class="cmd gi">.gitignore</span><small>.env stays on your computer</small></h3>
+    <h3>Rule in <span class="cmd gi">.gitignore</span><small>.env stays out if untracked</small></h3>
     <div class="track4"><span class="env4 cmd">.env</span><div class="shield">{icon("shield")}</div>
       <div class="repo">{icon("branch")}Git repo</div>
-      <div class="res4" {A(1.8)}>{icon("lock")}Keys stay with you</div></div>
+      <div class="res4" {A(1.8)}>{icon("lock")}Not added to Git</div></div>
   </div>
 </div>
-<div class="below"><div class="gloss" {A(2.3)}><span><em>Git</em> = shared code history. <em>.gitignore</em> = files Git must never upload.</span></div></div>''',
-'<p><strong>Check 2, continued · Keys and Git (3 minutes)</strong></p><p>Git is the shared copy of your code. Anything committed there can be seen by everyone who gets the repo, and it stays in the history even after you delete the file. The .gitignore file is a list of things Git must never upload; put .env on it before the first commit. Ask the room who has ever seen a key pasted into chat or code. Do not paste a local settings file into the agent just because the code-sharing tool ignores it.</p>',3,step=0)
+<div class="below"><div class="gloss" {A(2.3)}><span><code>.gitignore</code> skips untracked files. It doesn’t erase old commits.</span></div></div>''',
+'<p><strong>Check 2, continued · Keys and Git (3 minutes)</strong></p><p>Git is the shared copy of your code. Anything committed there can be seen by everyone who gets the repo, and it stays in the history even after you delete the file. Add .env to .gitignore before tracking it. An ignore rule does not stop Git from tracking an already tracked file or remove it from history. If a real key was exposed, replace or revoke it through the owner’s process. Ask the room who has ever seen a key pasted into chat or code. Do not paste a local settings file into the agent just because the code-sharing tool ignores it.</p>',3,step=0)
 
 # 9 roles
 add('Signing in doesn’t give someone permission to change settings.',f'''
@@ -271,7 +271,7 @@ add('A read-only review lets the agent look without changing anything.',f'''
     </ul>
   </div>
 </div>
-<div class="below"><div class="gloss" {A(2.4)}><span>Test read-only access first. If it fails, use the prepared example on slide 15.</span></div></div>''',
+<div class="below"><div class="gloss" {A(2.4)}><span>The prompt asks. Tool permissions block edits and restrict access.</span></div></div>''',
 '<p><strong>Agree on scope (5 minutes)</strong></p><p>Before class, prepare a separate local copy with only approved files and sample data. Do not include real passwords, keys or customer data. In the chosen agent tool, allow file reading only in that copy; disable edits, unrestricted commands and network access for the review. A read-only folder alone does not stop the agent from reading other files or going online.</p><p>On a disposable sample file, check that the agent can read it but the tool denies a write. Check that it cannot open a harmless file outside the copy and that shell and network tools are unavailable. The prompt is an instruction, not a permission setting. If you cannot demonstrate those limits, use slide 15 as the main activity; do not run the agent on the app. Show learners which path they will use. The prompt on the next slide covers the four checks you just learned.</p>',5,step=0)
 
 # 12 prompt (real prompt text kept in the dialog; shown here as 3 blocks)
@@ -280,7 +280,7 @@ add('A review prompt should ask for evidence and leave fixes for later.',f'''
 <div class="evid">
   <div class="evrow"><div class="cc" {A(.2)}><span class="lab">1 · What it may do</span>Review approved files in this practice copy. <span class="hi">Sample data only. No edits, no network.</span></div></div>
   <div class="evrow"><div class="cc" {A(.8)}><span class="lab">2 · What to check</span><span class="hi">Anything that could put the app or its data at risk.</span> Say what you checked and what you skipped.</div></div>
-  <div class="evrow"><div class="cc" {A(1.4)}><span class="lab">3 · What to give back</span>File and line, safe quote, plain words, who is affected. <span class="hi">Wait for my approval.</span></div></div>
+  <div class="evrow"><div class="cc" {A(1.4)}><span class="lab">3 · What to give back</span>File and line, short quote with secrets removed, who is affected. <span class="hi">Wait for my approval.</span></div></div>
 </div></div>
 <div class="below"><div class="practice-actions" style="margin:0"><button type="button" class="copy-prompt">Copy review prompt</button> <button type="button" class="view-prompt">View prompt</button> <span class="copy-status" role="status"></span></div></div>''',
 '<p><strong>Model the review request (7 minutes)</strong></p><p>Use this prompt only after you have limited the agent to approved files and blocked edits. Point to the first block for what it may do, the middle for what to check, and the last for what to give back. The middle block is deliberately general: the agent decides which areas to look at, and the four checks from today are examples of what it may find. Ask it to say what it checked and what it skipped. If the app does not have accounts, explain why sign-in may not apply. If the live settings were not visible, that check is ‘unverified,’ not passed. The last line keeps the decision with you. For the prepared path, read the prompt together without running it, then move to the next slide. The full prompt is behind View prompt and Copy review prompt.</p>',7,step=0)
@@ -294,8 +294,8 @@ add('The evidence supports a local finding, not a claim about the live app.',f''
     <div class="cc cmd" {A(.9)}><span class="lab">Local response</span><span class="hi">“Price unavailable (internal source: [redacted])”</span></div>
   </div>
   <div class="verdicts">
-    <div class="vd ok" {A(1.5)}>{icon("check")}<div>Local: supported<small>The file and the response match.</small></div></div>
-    <div class="vd no" {A(2.1)}>{icon("globe")}<div>Live: unverified<small>We have not checked the released site.</small></div></div>
+    <div class="vd ok" {A(1.5)}>{icon("check")}<div>Practice copy: supported<small>The file and the response match.</small></div></div>
+    <div class="vd no" {A(2.1)}>{icon("globe")}<div>Released site: unchecked<small>We have not checked the released site.</small></div></div>
   </div>
 </div>
 <div class="below"><div class="gloss" {A(2.6)}><span><a href="../handouts/day4-s1-worked-case.html#evidence">Open the worked case</a> and record the difference.</span></div></div>''',
@@ -307,22 +307,23 @@ add('Instead of checking by hand, a second agent re-checks every finding.',f'''
 <div class="xw">
   <div class="xstrip">
     <div class="xc" {A(.2)}><b>Review</b></div><span class="xa" {A(.4)}></span>
-    <div class="xc old"><b>Inspect</b><i class="xx"></i><span class="xtag o">Old way</span></div><span class="xa" {A(.6)}></span>
-    <div class="xc new">{icon("bot")}<span><b>Second agent</b></span><span class="xtag n">New way</span></div><span class="xa xn"></span>
+    <div class="xc xhandoff">
+      <div class="xmanual"><b>Inspect by hand</b><i class="xx"></i></div>
+      <div class="xagent">{icon("bot")}<b>Inspect with a second agent</b></div>
+    </div><span class="xa" {A(.6)}></span>
     <div class="xc" {A(.8)}><b>Decide</b></div><span class="xa" {A(1.0)}></span>
     <div class="xc" {A(1.2)}><b>Verify</b></div>
   </div>
   <div class="xlow">
-    <div class="trash" {A(2.8)}>{icon("trash")}</div>
     <ul class="xrs">
-      <li class="xr" {A(5.2)}><span class="xt">Errors show internal details</span><span class="xv ok" style="--d:6.1s">{icon("check")}Confirmed</span></li>
-      <li class="xr" {A(6.0)}><span class="xt">Settings page skips role check</span><span class="xv no" style="--d:6.9s">{icon("x")}False alarm</span></li>
-      <li class="xr" {A(6.8)}><span class="xt">End date before start accepted</span><span class="xv qq" style="--d:7.7s">{icon("eye")}Needs a person</span></li>
+      <li class="xr" {A(3.5)}><span class="xt">Errors show internal details</span><span class="xv ok" style="--d:3.9s">{icon("check")}Confirmed</span></li>
+      <li class="xr" {A(3.9)}><span class="xt">Settings page skips role check</span><span class="xv no" style="--d:4.3s">{icon("x")}False alarm</span></li>
+      <li class="xr" {A(4.3)}><span class="xt">End date before start accepted</span><span class="xv qq" style="--d:4.7s">{icon("eye")}Needs a person</span></li>
     </ul>
   </div>
 </div></div>
-<div class="below"><div class="gloss" {A(8.4)}><span>A second agent re-checks every finding. <em>You still decide.</em></span></div></div>''',
-'<p><strong>The new way to inspect (3 minutes)</strong></p><p>Say it out loud: the last slide showed the old way, where a person opens every file and checks every claim by hand. Now watch the animation: Inspect gets crossed out and thrown away, and a second agent takes its place. The second agent gets the findings list and re-checks each finding against the files. It sorts them into confirmed, false alarm, or needs a person. That is how we use agents to do the checking work, so people spend their time on judgment.</p><p>Be honest about the limits. A second agent can also be wrong, and it can agree with the first one for the wrong reason, so it reduces the manual checking but does not replace your decision. Ask it to quote the file and line for every confirmed finding, use a different model for the checker if you can, and keep Decide for yourself. Anything marked needs a person goes to you or the owner. The rows are made up. If your tool cannot start a second agent, open a fresh chat and paste in the findings list.</p>',3)
+<div class="below"><div class="gloss" {A(5.0)}><span>Same read-only limits. The second agent gathers evidence; <em>you judge it.</em></span></div></div>''',
+'<p><strong>The new way to inspect (3 minutes)</strong></p><p>Say it out loud: the last slide showed the old way, where a person opens every file and checks every claim by hand. Now watch the animation: “Inspect by hand” gets crossed out. The inspection step stays: the second agent checks the findings against approved files under the same read-only limits. You judge what the evidence supports. It sorts them into confirmed, false alarm, or needs a person. The slide shows only three examples; the key and library claims are not assessed in this demo. That is how we use agents to do the checking work, so people spend their time on judgment.</p><p>Be honest about the limits. A second agent can also be wrong, and it can agree with the first one for the wrong reason, so it reduces the manual checking but does not replace your decision. Ask it to quote the file and line for every confirmed finding, use a different model for the checker if you can, and keep Decide for yourself. Anything marked needs a person goes to you or the owner. The rows are made up. If your tool cannot start a second agent, open a fresh chat and paste in the findings list.</p>',3)
 
 # 14 decide
 add('Approve a fix only when the evidence shows what needs to change.',f'''
@@ -338,6 +339,7 @@ add('Approve a fix only when the evidence shows what needs to change.',f'''
       <div class="exc ask" {A(2.4)}><span class="ext">Example · the agent asks you</span><b>End date before start accepted</b><span class="aq">Who sees this problem?</span><span class="opts"><span class="op">Visitors</span><span class="op">Only staff</span><span class="op">Not sure</span></span></div>
     </div>
   </div>
+  <p class="dec-no" {A(3.1)}>False alarm? No fix.</p>
 </div>''',
 '<p><strong>Decide whether to act (4 minutes)</strong></p><p>Read the question, then use the two examples, which come from the findings list. Left: the error-message finding was confirmed by the second agent, with a file and line. If the evidence shows visitors get technical details, a narrower message may be enough, so approve one small change. Right: the date finding came back as needs a person. Not yet means the agent asks you a question, like an ask-the-user prompt, here: who sees this problem? Answer it, pick not sure, or pass it to the app owner. Until you can, you have no reason to edit. Approve one small, low-risk change only if it fits this session. Waiting is a valid result. The findings are made up.</p>',4,step=2)
 
@@ -351,10 +353,10 @@ add('Tell the agent what it may change and what must stay the same.',f'''
     <div class="dl p" {A(1.4)}><span class="sg">+</span>After: “Price unavailable. Try again later.”</div>
     <div class="keeps" {A(2.1)}>{icon("lock")}<span class="kp">Status code (the result number)</span><span class="kp">Normal price reply</span><span class="kp">Other people’s changes</span></div>
     <div class="opts2" {A(2.8)}><span class="op2 yes">Yes, this edit only</span><span class="op2">No</span><span class="op2">Ask me something first</span></div>
-    <p class="yn" {A(3.4)}><span class="yb">YOLO Mode</span>Want the agent to decide this too? Give it full permission and it edits without asking.</p>
+    <p class="yn" {A(3.4)}><span class="yb">YOLO Mode</span>Skips edit approval. Keep it off for this exercise.</p>
   </div>
 </div></div>''',
-'<p><strong>Approve a bounded fix (5 minutes)</strong></p><p>Before any edit, the agent should stop and ask, like an ask-the-user prompt. Read the card: it names the exact change, what stays untouched, and gives you choices. Yes approves this edit only. No is always allowed. Ask me something first is for when you are unsure. Go YOLO mode is the last option: if you want the agent to decide this too, you give it full permission and it edits by itself without asking each time. It is faster, and it is your choice. Keep it to the practice copy with sample data, and keep the undo plan below so you can roll back one edit. Before any edit, note what is already changed so you can preserve it. For the made-up price error, tell the agent: ‘Change only the message sent when the price is not available. Keep the status code, the number that describes the result, and the normal price reply the same. Show me what changed.’ Only approve that if your code shows the same issue. Pause if it also upgrades software, rewrites other files, or changes the normal reply. Know how to undo just this edit, without losing someone else’s changes.</p>',5,step=2)
+'<p><strong>Approve a bounded fix (5 minutes)</strong></p><p>Before any edit, the agent should stop and ask, like an ask-the-user prompt. Read the card: it names the exact change, what stays untouched, and gives you choices. Yes approves this edit only. No is always allowed. Ask me something first is for when you are unsure. YOLO Mode bypasses edit approval. Keep it off for this exercise. Before any edit, note what is already changed so you can preserve it. For the made-up price error, tell the agent: ‘Change only the message sent when the price is not available. Keep the status code, the number that describes the result, and the normal price reply the same. Show me what changed.’ Only approve that if your code shows the same issue. Pause if it also upgrades software, rewrites other files, or changes the normal reply. Know how to undo just this edit, without losing someone else’s changes.</p>',5,step=2)
 
 # 16 verify
 add('A fix should solve the problem without breaking the dashboard.',f'''
@@ -366,7 +368,7 @@ add('A fix should solve the problem without breaking the dashboard.',f'''
   </div>
   <div class="col" {A(.6)}>
     <span class="kicker">When a price loads</span>
-    {phone(price(),'md')}
+    {phone(price('<small>Updated 10:15</small>'),'md')}
     <div class="res" {A(1.9)}>{tick()}Price and last update still show</div>
   </div>
 </div>
@@ -376,27 +378,27 @@ add('A fix should solve the problem without breaking the dashboard.',f'''
 # 17 practice
 add('You can finish the review even if you approve no fix.',f'''
 <div class="tl">
-  <div class="tr" {A(.2)}><span class="nm">Review</span><span class="bar2 r" style="width:300px">10 min</span><span class="mn">Run <b class="cmd">security-review</b> on your practice copy</span></div>
-  <div class="tr" {A(.6)}><span class="nm">Agent check</span><span class="bar2" style="width:380px">9 min</span><span class="mn">Run <b class="cmd">security-recheck</b> in a fresh agent</span></div>
-  <div class="tr" {A(1.0)}><span class="nm">Decide</span><span class="bar2" style="width:380px">9 min</span><span class="mn">One small fix, or say why you wait</span></div>
-  <div class="tr" {A(1.4)}><span class="nm">Verify</span><span class="bar2" style="width:340px">8 min</span><span class="mn">Check the dashboard</span></div>
-  <div class="tr" {A(1.8)}><span class="nm">Share</span><span class="bar2" style="width:170px">4 min</span><span class="mn">One pair reports</span></div>
+  <div class="tr" {A(.2)}><span class="nm">Review</span><span class="time-label">10 min</span><span class="mn">Run <b class="cmd">security-review</b> on your practice copy</span></div>
+  <div class="tr" {A(.6)}><span class="nm">Agent check</span><span class="time-label">9 min</span><span class="mn">Run <b class="cmd">security-recheck</b> in a fresh agent</span></div>
+  <div class="tr" {A(1.0)}><span class="nm">Decide</span><span class="time-label">9 min</span><span class="mn">One small fix, or say why you wait</span></div>
+  <div class="tr" {A(1.4)}><span class="nm">Verify</span><span class="time-label">8 min</span><span class="mn">Test the fix, or mark post-fix tests “not run.”</span></div>
+  <div class="tr" {A(1.8)}><span class="nm">Share</span><span class="time-label">4 min</span><span class="mn">Share one decision</span></div>
 </div>
-<div class="below"><div class="gloss" {A(2.4)}><span>Same record either way: <a href="../handouts/day4-s1-worked-case.html#record">use the review record</a>.</span></div><div class="repo2" {A(3.0)}>{icon("folder")}<span class="cmd">github.com/giovannirandykusuma/example-security-testing-skills</span></div></div>''',
-'<p><strong>Guided activity (40 minutes)</strong></p><p>Both skills are in the public repo shown on the slide, with a small made-up practice app you can try them on first. The goal is to explain one decision with evidence, even if you never change a file. Do not spend class time trying to configure a tool that was not ready before class.</p><ol><li><strong>10 min · Review.</strong> Copy the two skills from the repo on the slide into your agent’s skills folder (the facilitator has done this in the prepared setup). Ask: ‘Review this app for security problems.’ The security-review skill is read-only, checks the app against the OWASP Top 10:2025, and returns a short findings list. Individuals keep to the limits themselves. In a team, one person runs it and another watches the limits and declines anything outside them. If there is no usable findings list by minute 10, switch to slide 15. The long review prompt from slide 14 still works if a tool cannot load skills.</li><li><strong>9 min · Agent check.</strong> Start a fresh agent or chat, paste in the findings list and ask: ‘Double-check these findings.’ The security-recheck skill re-opens each file, quotes the line, and sorts every finding into Confirmed, False alarm or Needs a person. Read what it confirmed and make sure each quote really is in that file. Anything marked Needs a person goes to you or the app owner. On the prepared path, compare the fictional line and local response, then write the claim they support and one thing they cannot establish.</li><li><strong>9 min · Decide.</strong> Record what the practice dashboard does before any edit. Approve only one supported, small change. Keep the review read-only; if you approve a fix, use a separate editing step limited to the practice copy. If you are using the prepared example or cannot verify safely, describe the proposed edit without making it. Record your decision.</li><li><strong>8 min · Verify.</strong> If you made an edit, check that the price and last update still appear. Use only an existing local test for the changed behavior. If there was no edit, record the practice dashboard baseline if you have one. Describe both checks you would run after an edit and mark them ‘not run’; do not report imagined results.</li><li><strong>4 min · Share and answer questions.</strong> Have one person or team report their decision, one piece of evidence or a question still open, and what they verified. Do not share secrets or customer data.</li></ol>',40,'practice')
+<div class="below"><div class="gloss" {A(2.4)}><span><a href="../handouts/day4-s1-worked-case.html#record">Open the record first</a> · <a href="../handouts/day4-s1-worked-case.html#evidence">Use the worked case if needed</a></span></div><div class="repo2" {A(3.0)}>{icon("folder")}<a href="https://github.com/giovannirandykusuma/example-security-testing-skills">Get the practice skills</a></div></div>''',
+'<p><strong>Guided activity (40 minutes)</strong></p><p>Both skills are in the public repo shown on the slide, with a small made-up practice app you can try them on first. The goal is to explain one decision with evidence, even if you never change a file. Do not spend class time trying to configure a tool that was not ready before class.</p><ol><li><strong>10 min · Review.</strong> Copy the two skills from the repo on the slide into your agent’s skills folder (the facilitator has done this in the prepared setup). Ask: ‘Review this app for security problems.’ The security-review skill is read-only, checks the app against the OWASP Top 10:2025, and returns a short findings list. Individuals keep to the limits themselves. In a team, one person runs it and another watches the limits and declines anything outside them. If there is no usable findings list by minute 10, switch to slide 15. The long review prompt from slide 14 still works if a tool cannot load skills.</li><li><strong>9 min · Agent check.</strong> Start a fresh agent or chat, paste in the findings list and ask: ‘Double-check these findings.’ The security-recheck skill re-opens each file, quotes the line, and sorts every finding into Confirmed, False alarm or Needs a person. Read the second agent’s evidence and decide what it supports. Anything marked Needs a person goes to you or the app owner. On the prepared path, compare the fictional line and local response, then write the claim they support and one thing they cannot establish.</li><li><strong>9 min · Decide.</strong> Record what the practice dashboard does before any edit. Approve only one supported, small change. Keep the review read-only; if you approve a fix, use a separate editing step limited to the practice copy. If you are using the prepared example or cannot verify safely, describe the proposed edit without making it. Record your decision.</li><li><strong>8 min · Verify.</strong> If you made an edit, check that the price and last update still appear. Use only an existing local test for the changed behavior. If there was no edit, record the practice dashboard baseline if you have one. Describe both checks you would run after an edit and mark them ‘not run’; do not report imagined results.</li><li><strong>4 min · Share and answer questions.</strong> Have one person or team report their decision, one piece of evidence or a question still open, and what they verified. Do not share secrets or customer data.</li></ol>',40,'practice')
 
 # 18 record
 add('The review record tells the owner what still needs checking.',f'''
 <div class="rec">
   <div class="note">
-    <div class="nh">{icon("flag")}<span>Review record</span></div>
+    <div class="nh">{icon("flag")}<span>Example review record</span></div>
     <div class="nr" {A(.3)}><small>Scope</small><b class="type" style="--n:22">Practice copy, sample data</b></div>
-    <div class="nr" {A(1.1)}><small>Evidence</small><b class="type" style="--n:20">File and line, quoted</b></div>
-    <div class="nr" {A(1.9)}><small>Decision</small><b class="type" style="--n:19">Fix one thing, or wait</b></div>
-    <div class="nr" {A(2.7)}><small>Tests</small><b class="type" style="--n:23">Passed, failed, not run</b></div>
-    <div class="nr" {A(3.5)}><small>Open items</small><b class="type" style="--n:24">What is still unchecked</b></div>
+    <div class="nr" {A(1.1)}><small>Evidence</small><b class="type" style="--n:20">Price error · practice_price.py:18</b></div>
+    <div class="nr" {A(1.9)}><small>Decision</small><b class="type" style="--n:19">Change only the visitor message</b></div>
+    <div class="nr" {A(2.7)}><small>Tests</small><b class="type" style="--n:23">Sample error and price checks passed</b></div>
+    <div class="nr" {A(3.5)}><small>Open items</small><b class="type" style="--n:24">Released site not checked</b></div>
   </div>
-  <div class="side2" {A(4.2)}>
+  <div class="side2">
     <p>A finished review is not release approval.</p>
     <a class="nextl" href="day4-s2.html">Next: VPS Deployment ↗</a>
   </div>

@@ -649,3 +649,35 @@ html,body{width:1600px;height:auto;overflow:visible;background:#fff}
 
 .tl{gap:6px}.tr .bar2{height:48px;font-size:23px}.tr .nm{font-size:30px}.tr .mn{font-size:23px}
 .repo2{font-size:20px;padding:8px 18px}
+
+/* Reviewed teaching states */
+.fs.medium,.xv.qq,.yb{background:#915600}
+.leakbox2 strong{display:block;color:#fff;font-size:20px}
+#slide-14 .below{bottom:12px}
+#slide-17 .dec{gap:12px}
+.dec-no{margin:0;font-size:24px;font-weight:700}
+.time-label{flex:0 0 110px;font-size:24px;font-weight:750;color:var(--gray);font-variant-numeric:tabular-nums}
+.repo2 a{color:var(--slide-bg)}
+@media (prefers-reduced-motion:reduce){.slide *::before,.slide *::after{animation:none!important}}
+
+/* Keep progress rows clear of the slide 6 glossary in both motion modes. */
+#slide-6 .chatcol{gap:10px}
+#slide-6 .stp{gap:8px}
+#slide-6 .stp li{padding:7px 16px 7px 60px;font-size:25px}
+#slide-6 .stp .sp,#slide-6 .stp .okk{position:absolute;left:17px;top:50%;margin-top:-13px}
+#slide-6 .fr2{padding-block:5px}
+#slide-6 .ubub{padding-block:10px}
+#slide-6 .skill{padding-block:8px}
+
+/* One inspection slot: change who checks, not whether evidence is checked. */
+.xhandoff{width:360px;border-top-color:var(--green);background:#EAF5EE}
+.xhandoff b{font-size:30px}
+.xmanual,.xagent{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 22px;text-align:center}
+.xmanual{opacity:0;background:var(--soft)}
+.xagent .ic{flex:none;color:var(--green)}
+.slide.active .xmanual{animation:retire-manual .4s ease 2.8s both}
+.slide.active .xmanual .xx{animation:strike .45s ease 2.25s forwards}
+.slide.active .xagent{animation:rise .5s ease 2.9s both}
+@keyframes retire-manual{from{opacity:1;transform:none}to{opacity:0;transform:translateY(24px) scale(.85)}}
+.xrs{left:200px;right:200px}
+@media print{.xmanual{display:none}}
