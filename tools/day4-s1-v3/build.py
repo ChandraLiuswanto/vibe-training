@@ -15,9 +15,18 @@ js=js.replace("copy.addEventListener('click', async () => {\n    copyStatus.text
 js=js.replace("      openPractice(true);\n    }\n  });","      openPractice(true);\n    }\n  }));")
 js=js.replace("  const copyStatus = document.querySelector('#copy-status');\n",'')
 assert 'copies.forEach' in js and '}));' in js
+# per-button prompt: data-prompt="<template id>" (default: practice-prompt)
+js=js.replace("function openPractice(select = false) {","const textFor = (b) => document.querySelector('#' + (b.dataset.prompt || 'practice-prompt')).content.textContent;\n  function openPractice(select = false, txt = promptText) {")
+js=js.replace("text.value = promptText;","text.value = txt;")
+js=js.replace("views.forEach(v => v.addEventListener('click', () => openPractice()));","views.forEach(v => v.addEventListener('click', () => openPractice(false, textFor(v))));")
+js=js.replace("await navigator.clipboard.writeText(promptText);","await navigator.clipboard.writeText(textFor(copy));")
+js=js.replace("      openPractice(true);\n    }\n  }));","      openPractice(true, textFor(copy));\n    }\n  }));")
+assert js.count('textFor(')==3, js.count('textFor(')
 css=(pathlib.Path(__file__).parent/'deck.css').read_text()
 imgs=re.findall(r'<img[^>]*src="(data:image/png;base64,[^"]+)"',v1)
-IMG_GH,IMG_AZ,IMG_DT=imgs  # github push protection, OWASP deny-by-default, OWASP numbers and dates
+IMG_GH,IMG_AZ,IMG_DT=imgs
+import base64
+IMG_BAN='data:image/jpeg;base64,'+base64.b64encode((pathlib.Path(__file__).parent/'openai-warning.jpg').read_bytes()).decode()  # case ID blacked out  # github push protection, OWASP deny-by-default, OWASP numbers and dates
 
 P={
 'eye':'<path d="M3 24C9 13 16 8 24 8s15 5 21 16c-6 11-13 16-21 16S9 35 3 24Z"/><circle cx="24" cy="24" r="6"/>',
@@ -110,7 +119,7 @@ add('Today you learn four starter checks and practise a safe review.',f'''
   <div class="ag" {A(1.7)}><span class="n">Wrap-up</span><b>Write down what you found</b><p>One decision, backed by evidence.</p></div>
 </div>
 <div class="below"><div class="gloss" {A(2.2)}><span>Security has many more checks. These four are a safe place to start.</span></div></div>''',
-'<p><strong>Agenda (2 minutes)</strong></p><p>Be clear that security has many more checks than these four (for example software versions and hosting settings); these are a starting set. Say the promise: by the end each learner can run a careful review, explain one decision with evidence, and say what they could not check. Part 1 covers slides 8 to 12, Part 2 covers slides 13 to 19, practice is slide 20 (individuals and teams both follow the same steps) and the wrap-up is slide 21, where you write a short review record. Waiting or saying no is a valid result today.</p>',2)
+'<p><strong>Agenda (2 minutes)</strong></p><p>Be clear that security has many more checks than these four (for example software versions and hosting settings); these are a starting set. Say the promise: by the end each learner can run a careful review, explain one decision with evidence, and say what they could not check. Part 1 covers slides 8 to 12, Part 2 covers slides 13 to 20, practice is slide 21 (individuals and teams both follow the same steps) and the wrap-up is slide 22, where you write a short review record. Waiting or saying no is a valid result today.</p>',2)
 
 # 5 map
 add('Every review follows four steps: Review, Inspect, Decide, Verify.',f'''
@@ -152,7 +161,7 @@ add('Ask the agent to review the app, and it works through your files.',f'''
   </div>
 </div></div>
 <div class="below"><div class="gloss" {A(1.0)}><span><em>Skill</em> = a saved set of instructions the agent follows. It can take a few minutes.</span></div></div>''',
-'<p><strong>Watch the agent work (2 minutes)</strong></p><p>This is a preview to watch, not a prompt to run now. Set and test the tool permissions on slide 13 before trying it. Then say what you saw: the learner asks for a security review in plain words, the agent loads a skill (a saved set of instructions for this kind of job), reads the files one by one, checks the four areas, and writes a findings list. Real tools differ in how this looks and how long it takes, from seconds to several minutes. Nothing was changed: this is a read-only review of a practice copy. The file names are made up. Press next to see what it comes back with.</p>',2,step=0)
+'<p><strong>Watch the agent work (2 minutes)</strong></p><p>This is a preview to watch, not a prompt to run now. Set and test the tool permissions on slide 14 before trying it. Then say what you saw: the learner asks for a security review in plain words, the agent loads a skill (a saved set of instructions for this kind of job), reads the files one by one, checks the four areas, and writes a findings list. Real tools differ in how this looks and how long it takes, from seconds to several minutes. Nothing was changed: this is a read-only review of a practice copy. The file names are made up. Press next to see what it comes back with.</p>',2,step=0)
 
 # 7 findings list
 def fnd(chk,ic,txt,loc,d,sev):
@@ -184,7 +193,7 @@ add('An error message can show visitors details meant for staff.',f'''
     <div class="badge yes" {A(2.0)}>{icon("check")}Enough for a visitor</div></div>
   </div>
 </div>''',
-'<p><strong>Check 1 · Errors (5 minutes)</strong></p><p>Imagine opening the dashboard before a meeting and the price will not load. Read the right screen aloud. That is enough for a visitor. Details about what failed can help staff investigate but should not go to the visitor. AI-written code often prints the raw error on screen because that helps while building, so this is worth asking about on every AI-built app. The question to bring to the agent: does the app send technical details to the browser instead? We are not claiming this happens in anyone’s app. We will return to this same example when we inspect a finding on slide 15.</p>',5,step=0)
+'<p><strong>Check 1 · Errors (5 minutes)</strong></p><p>Imagine opening the dashboard before a meeting and the price will not load. Read the right screen aloud. That is enough for a visitor. Details about what failed can help staff investigate but should not go to the visitor. AI-written code often prints the raw error on screen because that helps while building, so this is worth asking about on every AI-built app. The question to bring to the agent: does the app send technical details to the browser instead? We are not claiming this happens in anyone’s app. We will return to this same example when we inspect a finding on slide 16.</p>',5,step=0)
 
 # 7 keys
 add('Secret service keys belong in server settings, not in your code.',f'''
@@ -253,6 +262,17 @@ add('The server should reject dates the app can’t use.',f'''
 '<p><strong>Check 4 · Dates (5 minutes)</strong></p><p>Imagine choosing June 20 as the start date and June 10 as the end date. The browser can warn you, but the server must also check the dates before it looks up prices. Follow this rejected request. The user should see a helpful message, such as ‘Choose an end date on or after the start date.’ Ask the agent to point to the server’s rule and what the user sees when it rejects the dates. If your app has no date range, pick a field it actually reads and ask what kind of value it accepts, what limits apply, and what happens if the value is wrong. Ask the agent which guide section supports its advice, by name and section, and mark it unverified if you cannot check it.</p><p>Point out the “Numbers and dates” row from the official <a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#input-validation-strategies">OWASP Input Validation Cheat Sheet</a>, by the OWASP Cheat Sheet Series Team (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, retrieved 2026-12-06; table limited to one row and cropped). The rule about which date comes first comes from this app example. For deeper reading: the <a href="https://owasp.org/www-project-application-security-verification-standard/">Application Security Verification Standard</a>.</p>',5,step=0)
 
 # 11 read-only
+# ban warning: why the review stays read-only
+add('Attacking an app with an AI agent can get your account banned.',f'''
+<div class="ban" style="height:calc(100% - 20px)">
+  <figure class="mailshot" {A(.2)}><img src="{IMG_BAN}" alt="OpenAI email titled Deactivation Warning: activity in Codex is not permitted under its policies for Cyber Abuse"></figure>
+  <div class="banrows">
+    <div class="vd ok" {A(1.0)}>{icon("check")}<div>Today<small>Read-only review of a practice copy</small></div></div>
+    <div class="vd no" {A(1.5)}>{icon("x")}<div>Not with an agent<small>Scans, attacks or probes on any site</small></div></div>
+  </div>
+</div>''',
+'<p><strong>Why we stay read-only (2 minutes)</strong></p><p>This is a screenshot of a real warning email from OpenAI, cropped, with the case ID blacked out. It says activity in Codex broke its policies for “Cyber Abuse” and that the account could be deactivated. The email does not say exactly which activity triggered it, so do not guess in class. The point: AI providers watch for hacking-style use. Asking an agent to scan, attack or probe a site, a penetration test, can look like abuse, even on your own app, and can cost you the account.</p><p>That is why today the agent only reads files in a practice copy. Real penetration testing needs written permission from the system owner and is done by approved testers with their own tools, not by your coding agent. Policies differ between providers and change over time; check the terms of the tool you use.</p>',2,step=0)
+
 add('A read-only review lets the agent look without changing anything.',f'''
 <div class="fence-row" style="height:calc(100% - 60px)">
   <div class="fence" {A(.2)}>
@@ -272,7 +292,7 @@ add('A read-only review lets the agent look without changing anything.',f'''
   </div>
 </div>
 <div class="below"><div class="gloss" {A(2.4)}><span>The prompt asks. Tool permissions block edits and restrict access.</span></div></div>''',
-'<p><strong>Agree on scope (5 minutes)</strong></p><p>Before class, prepare a separate local copy with only approved files and sample data. Do not include real passwords, keys or customer data. In the chosen agent tool, allow file reading only in that copy; disable edits, unrestricted commands and network access for the review. A read-only folder alone does not stop the agent from reading other files or going online.</p><p>On a disposable sample file, check that the agent can read it but the tool denies a write. Check that it cannot open a harmless file outside the copy and that shell and network tools are unavailable. The prompt is an instruction, not a permission setting. If you cannot demonstrate those limits, use slide 15 as the main activity; do not run the agent on the app. Show learners which path they will use. The prompt on the next slide covers the four checks you just learned.</p>',5,step=0)
+'<p><strong>Agree on scope (5 minutes)</strong></p><p>Before class, prepare a separate local copy with only approved files and sample data. Do not include real passwords, keys or customer data. In the chosen agent tool, allow file reading only in that copy; disable edits, unrestricted commands and network access for the review. A read-only folder alone does not stop the agent from reading other files or going online.</p><p>On a disposable sample file, check that the agent can read it but the tool denies a write. Check that it cannot open a harmless file outside the copy and that shell and network tools are unavailable. The prompt is an instruction, not a permission setting. If you cannot demonstrate those limits, use slide 16 as the main activity; do not run the agent on the app. Show learners which path they will use. The prompt on the next slide covers the four checks you just learned.</p>',5,step=0)
 
 # 12 prompt (real prompt text kept in the dialog; shown here as 3 blocks)
 add('A review prompt should ask for evidence and leave fixes for later.',f'''
@@ -373,19 +393,19 @@ add('A fix should solve the problem without breaking the dashboard.',f'''
   </div>
 </div>
 <div class="below"><div class="gloss" {A(2.6)}><span>Use an existing local test. No test? Mark “not run.”</span></div></div>''',
-'<p><strong>Verify · check the behavior (8 minutes)</strong></p><p>Before the edit, open the practice dashboard with sample data and write down what you see. After the edit, check that the delayed price in IDR and its last update still appear. The sample dashboard shows what to look for, not an actual test result. Only use an existing local test or sample that already simulates an unavailable price. Check that it gives the plain message and still uses the expected status code. Do not break a live service to test this. Mark each check ‘passed,’ ‘failed,’ or ‘not run.’ If something fails, stop and inspect or undo only the approved edit. Now try this sequence on your own app, alone or with your team.</p>',8,step=3)
+'<p><strong>Verify · check the behavior (6 minutes)</strong></p><p>Before the edit, open the practice dashboard with sample data and write down what you see. After the edit, check that the delayed price in IDR and its last update still appear. The sample dashboard shows what to look for, not an actual test result. Only use an existing local test or sample that already simulates an unavailable price. Check that it gives the plain message and still uses the expected status code. Do not break a live service to test this. Mark each check ‘passed,’ ‘failed,’ or ‘not run.’ If something fails, stop and inspect or undo only the approved edit. Now try this sequence on your own app, alone or with your team.</p>',6,step=3)
 
 # 17 practice
-add('You can finish the review even if you approve no fix.',f'''
-<div class="tl">
-  <div class="tr" {A(.2)}><span class="nm">Review</span><span class="time-label">10 min</span><span class="mn">Run <b class="cmd">security-review</b> on your practice copy</span></div>
-  <div class="tr" {A(.6)}><span class="nm">Agent check</span><span class="time-label">9 min</span><span class="mn">Run <b class="cmd">security-recheck</b> in a fresh agent</span></div>
-  <div class="tr" {A(1.0)}><span class="nm">Decide</span><span class="time-label">9 min</span><span class="mn">One small fix, or say why you wait</span></div>
-  <div class="tr" {A(1.4)}><span class="nm">Verify</span><span class="time-label">8 min</span><span class="mn">Test the fix, or mark post-fix tests “not run.”</span></div>
-  <div class="tr" {A(1.8)}><span class="nm">Share</span><span class="time-label">4 min</span><span class="mn">Share one decision</span></div>
-</div>
-<div class="below"><div class="gloss" {A(2.4)}><span><a href="../handouts/day4-s1-worked-case.html#record">Open the record first</a> · <a href="../handouts/day4-s1-worked-case.html#evidence">Use the worked case if needed</a></span></div><div class="repo2" {A(3.0)}>{icon("folder")}<a href="https://github.com/giovannirandykusuma/example-security-testing-skills">Get the practice skills</a></div></div>''',
-'<p><strong>Guided activity (40 minutes)</strong></p><p>Both skills are in the public repo shown on the slide, with a small made-up practice app you can try them on first. The goal is to explain one decision with evidence, even if you never change a file. Do not spend class time trying to configure a tool that was not ready before class.</p><ol><li><strong>10 min · Review.</strong> Copy the two skills from the repo on the slide into your agent’s skills folder (the facilitator has done this in the prepared setup). Ask: ‘Review this app for security problems.’ The security-review skill is read-only, checks the app against the OWASP Top 10:2025, and returns a short findings list. Individuals keep to the limits themselves. In a team, one person runs it and another watches the limits and declines anything outside them. If there is no usable findings list by minute 10, switch to slide 15. The long review prompt from slide 14 still works if a tool cannot load skills.</li><li><strong>9 min · Agent check.</strong> Start a fresh agent or chat, paste in the findings list and ask: ‘Double-check these findings.’ The security-recheck skill re-opens each file, quotes the line, and sorts every finding into Confirmed, False alarm or Needs a person. Read the second agent’s evidence and decide what it supports. Anything marked Needs a person goes to you or the app owner. On the prepared path, compare the fictional line and local response, then write the claim they support and one thing they cannot establish.</li><li><strong>9 min · Decide.</strong> Record what the practice dashboard does before any edit. Approve only one supported, small change. Keep the review read-only; if you approve a fix, use a separate editing step limited to the practice copy. If you are using the prepared example or cannot verify safely, describe the proposed edit without making it. Record your decision.</li><li><strong>8 min · Verify.</strong> If you made an edit, check that the price and last update still appear. Use only an existing local test for the changed behavior. If there was no edit, record the practice dashboard baseline if you have one. Describe both checks you would run after an edit and mark them ‘not run’; do not report imagined results.</li><li><strong>4 min · Share and answer questions.</strong> Have one person or team report their decision, one piece of evidence or a question still open, and what they verified. Do not share secrets or customer data.</li></ol>',40,'practice')
+# gap-hunt prompt: get the practice repo and run the read-only review
+add('Clone the practice app, then ask the agent to find its gaps.',f'''
+<div class="pic" style="--below:90px">
+<div class="evid">
+  <div class="evrow"><div class="cc" {A(.2)}><span class="lab">1 · Get the app</span><span class="hi">github.com/ChandraLiuswanto/financial-app-security-practice</span></div></div>
+  <div class="evrow"><div class="cc" {A(.8)}><span class="lab">2 · Lock the agent</span>Read files only. No edits, no commands, no network.</div></div>
+  <div class="evrow"><div class="cc" {A(1.4)}><span class="lab">3 · Paste the prompt, then read the list</span>Each gap: file, line, short quote, <span class="hi">who is affected</span>, one fix.</div></div>
+</div></div>
+<div class="below"><div class="practice-actions" style="margin:0"><button type="button" class="copy-prompt" data-prompt="gap-prompt">Copy gap-hunt prompt</button> <button type="button" class="view-prompt" data-prompt="gap-prompt">View prompt</button> <span class="copy-status" role="status"></span></div><div class="repo2" {A(2.0)}>{icon("folder")}<a href="https://github.com/ChandraLiuswanto/financial-app-security-practice">Open the practice repo</a></div></div>''',
+'<p><strong>Gap hunt and practice (40 minutes)</strong></p><p>This slide starts the practice. The practice app is a small made-up Financial App with sample prices, two users (sari is a viewer, budi is an admin, password practice) and a few security gaps planted on purpose. All keys and data in it are fake. Learners clone or download the repo, open the folder in their agent tool and set it to read files only: no edits, no shell commands, no network. Then they paste the prompt. The same prompt is in REVIEW_PROMPT.md in the repo, so nobody depends on the clipboard.</p><p>Read the prompt aloud once. It tells the agent what to read, what it must not do, what to look for (error messages, keys, sign-in versus permission, input checks such as dates, and who can see or change which data) and what to give back for each gap. It ends by stopping before any change. Do not tell the room how many gaps there are or where they are; the answer key stays with the facilitator. If a tool cannot be locked to read-only before class, use the worked case on slide 16 instead of running the agent.</p><p><strong>Guided activity (37 minutes)</strong> Stay on this slide while pairs work. The goal is to explain one decision with evidence, even if nobody changes a file.</p><ol><li><strong>7 min · Review.</strong> The agent reads the practice repo with the gap-hunt prompt and returns a findings list. Individuals keep to the read-only limits themselves. In a team, one person runs it and another watches the limits and declines anything outside them. If there is no usable findings list by minute 7, switch to slide 16.</li><li><strong>9 min · Agent check.</strong> Start a fresh agent or chat, paste in the findings list and ask: ‘Double-check these findings.’ Ask it to re-open each file, quote the line, and sort every finding into Confirmed, False alarm or Needs a person. Read the second agent’s evidence and decide what it supports. Anything marked Needs a person goes to you or the app owner. On the prepared path, compare the fictional line and local response, then write the claim they support and one thing they cannot establish.</li><li><strong>9 min · Decide.</strong> Record what the practice dashboard does before any edit. Approve only one supported, small change. Keep the review read-only; if you approve a fix, use a separate editing step limited to the practice copy. If you are using the prepared example or cannot verify safely, describe the proposed edit without making it. Record your decision.</li><li><strong>8 min · Verify.</strong> If you made an edit, check that the price and last update still appear. Use only an existing local test for the changed behavior. If there was no edit, record the practice dashboard baseline if you have one. Describe both checks you would run after an edit and mark them ‘not run’; do not report imagined results.</li><li><strong>4 min · Share and answer questions.</strong> Have one person or team report their decision, one piece of evidence or a question still open, and what they verified. Do not share secrets or customer data.</li></ol>',40,'practice',step=0)
 
 # 18 record
 add('The review record tells the owner what still needs checking.',f'''
@@ -420,6 +440,8 @@ PROMPT='''Review approved files in this local Financial App practice copy. Use s
 Check the app for security problems of any kind: anything that could expose private data or keys, let someone do more than they should, or break on bad input. Say which areas you looked at and why, and explain any area that doesn’t apply. Give key names only, never values.
 
 For each finding, give the file and line numbers, quote only safe lines, explain them in plain words, and say who could be affected and how. Suggest one small fix. Separate confirmed findings from concerns you couldn’t verify. List what you couldn’t check. Wait for separate approval before changing anything.'''
+
+GAP_PROMPT='Review this practice Financial App for security problems. Read only.\n\n1. Read README.md first, then every file in financial_app/, data/ and tests/, plus .env, .env.example and .gitignore.\n2. Do not edit files, install anything, run the app, or send requests to it or to any website. Only read.\n3. Look for anything that could put the app or its data at risk: what error messages show visitors, where keys and secrets are kept, the difference between being signed in and being allowed to do something, how the server checks user input such as dates, and who can see or change which data.\n4. For each finding, give: the area, the file and line number, a short quote with any key values removed, who could be affected and how, and one small fix.\n5. Mark each finding "confirmed" (the lines show it) or "needs a person" (you could not be sure from the files alone).\n6. Also list what you checked and found fine, and anything you could not check.\n\nStop after the list. Do not change anything until I approve one specific fix.'
 
 sec=[]
 for i,d in enumerate(S,1):
@@ -460,6 +482,7 @@ out=f'''<!doctype html>
   <div id="notes-body"></div>
 </dialog>
 <template id="practice-prompt">{html.escape(PROMPT,quote=False)}</template>
+<template id="gap-prompt">{html.escape(GAP_PROMPT,quote=False)}</template>
 {js}
 </body>
 </html>
